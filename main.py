@@ -1,5 +1,38 @@
+from utils import Parser, ArgParser
+from model import Drone, Hub, Connection
+from model import HubList, HubType, HubRole
+
+from logger import Logger
+
+
+class Main:
+    def __init__(self) -> None:
+        self.logger = Logger()
+        arg_parser = ArgParser()
+        self.map_path = arg_parser.path
+        parser = Parser(self.map_path)
+        (
+            self._drone_list,
+            self._hub_list,
+            self._conn_list
+        ) = parser.parse()
+
+    def log_drone_list(self) -> None:
+        self.logger.print_drone(self.drone_list)
+
+    def log_hub_list(self) -> None:
+        self.logger.print_hub(self._hub_list)
+
+    @property
+    def drone_list(self) -> list[Drone]:
+        return self._drone_list
+
+
 def main():
-    print("Hello from re-fly-in!")
+    print("Hello from fly-in!")
+    app = Main()
+    app.log_drone_list()
+    app.log_hub_list()
 
 
 if __name__ == "__main__":
