@@ -67,6 +67,9 @@ class HubChecker:
 
 
 class MapChecker:
+    """Run specialized data checker
+    """
+
     def __init__(
             self, drone_list: list[Drone],
             hub_list: HubList,
