@@ -1,6 +1,7 @@
 from py_utils import Parser, ArgParser
 from py_model import Drone, Hub, Connection
 from py_model import HubList, HubType, HubRole
+from py_checker import MapChecker
 
 from py_logger import Logger
 
@@ -17,6 +18,14 @@ class Main:
             self._conn_list
         ) = parser.parse()
 
+    def check_data(self) -> bool:
+        try:
+            _ = MapChecker(self.drone_list)
+        except ValueError as err:
+            print("ERROR: invalid map: " + str(err))
+            return False
+        return True
+
     def log_drone_list(self) -> None:
         self.logger.print_drone(self.drone_list)
 
@@ -25,6 +34,9 @@ class Main:
 
     def log_connection_list(self) -> None:
         self.logger.print_connection(self._conn_list)
+
+    def log_map_validity(self) -> None:
+        self.logger.print_map_validity(self.check_data())
 
     @property
     def drone_list(self) -> list[Drone]:
@@ -37,6 +49,7 @@ def main():
     app.log_drone_list()
     app.log_hub_list()
     app.log_connection_list()
+    app.log_map_validity()
 
 
 if __name__ == "__main__":

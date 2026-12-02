@@ -27,3 +27,10 @@ class Logger:
         print(f" + count: \t{len(conn_list)}")
         for conn in conn_list:
             print(f" + connection: \t{conn}")
+
+    def print_map_validity(self, is_valide: bool) -> None:
+        print("\nMap validity: ", end="")
+        if is_valide:
+            print("✓ Valide")
+        else:
+            print("✗ Invalide")
