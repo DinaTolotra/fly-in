@@ -1,4 +1,5 @@
-from py_model import Drone
+from py_model import Drone, Connection
+from py_model import HubList
 import py_config
 
 
@@ -12,6 +13,35 @@ class DroneChecker:
             raise ValueError(f"invalid drone count: at most {max_count} drone")
 
 
+class ConnectionChecker:
+    def __init__(self, conn_list: list[Connection], hub_list: HubList) -> None:
+        conn_count = len(conn_list)
+        hub_pair = {
+            (h1, h2) if h1.hub_id < h2.hub_id else (h2, h1)
+            for h1 in hub_list.data
+            for h2 in hub_list.data
+        }
+        if conn_count <= 0:
+            raise ValueError("invalid connection count: at least 1 connection")
+        for conn in conn_list:
+            try:
+                hub_pair.remove(
+                    (conn.first, conn.second)
+                    if conn.first.hub_id < conn.second.hub_id
+                    else (conn.second, conn.first)
+                )
+            except KeyError:
+                raise ValueError(
+                    "redundant connection between "
+                    f"#{conn.first.hub_id} #{conn.second.hub_id}"
+                )
+
+
 class MapChecker:
-    def __init__(self, drone_list: list[Drone]) -> None:
+    def __init__(
+            self, drone_list: list[Drone],
+            hub_list: HubList,
+            conn_list: list[Connection]
+            ) -> None:
         _ = DroneChecker(drone_list)
+        _ = ConnectionChecker(conn_list, hub_list)

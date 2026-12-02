@@ -178,7 +178,7 @@ class Parser():
                 raise ParseError(
                     self.file.absolute().name,
                     line_nb,
-                    "max_link_capacity must be positive"
+                    "max_link_capacity must be positive and non-null"
                 )
             connection.max_link_capacity = link_capacity
         return connection

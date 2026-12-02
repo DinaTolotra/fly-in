@@ -20,7 +20,11 @@ class Main:
 
     def check_data(self) -> bool:
         try:
-            _ = MapChecker(self.drone_list)
+            _ = MapChecker(
+                self.drone_list,
+                self._hub_list,
+                self._conn_list
+            )
         except ValueError as err:
             print("ERROR: invalid map: " + str(err))
             return False
