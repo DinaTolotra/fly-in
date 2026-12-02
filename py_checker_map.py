@@ -4,6 +4,9 @@ import py_config
 
 
 class DroneChecker:
+    """Check drone count
+    """
+
     def __init__(self, drone_list: list[Drone]) -> None:
         drone_count = len(drone_list)
         if drone_count <= 0:
@@ -14,6 +17,9 @@ class DroneChecker:
 
 
 class ConnectionChecker:
+    """Check connection duplicate and self-loop
+    """
+
     def __init__(self, conn_list: list[Connection], hub_list: HubList) -> None:
         conn_count = len(conn_list)
         hub_pair = {
@@ -21,6 +27,9 @@ class ConnectionChecker:
             for h1 in hub_list.data
             for h2 in hub_list.data
         }
+        hub_pair = hub_pair.difference({
+            (hub, hub) for hub in hub_list.data
+        })
         if conn_count <= 0:
             raise ValueError("invalid connection count: at least 1 connection")
         for conn in conn_list:
@@ -31,9 +40,29 @@ class ConnectionChecker:
                     else (conn.second, conn.first)
                 )
             except KeyError:
+                if conn.first == conn.second:
+                    raise ValueError(
+                        f"self-loop detected at #{conn.first.hub_id}"
+                    )
                 raise ValueError(
-                    "redundant connection between "
+                    "duplicate connection between "
                     f"#{conn.first.hub_id} and #{conn.second.hub_id}"
+                )
+
+
+class HubChecker:
+    """Check Hub position overlap
+    """
+
+    def __init__(self, hub_list: HubList) -> None:
+        hub_pos = {hub.position for hub in hub_list.data}
+        for hub in hub_list.data:
+            try:
+                hub_pos.remove(hub.position)
+            except KeyError:
+                raise ValueError(
+                    "overlaping hub at "
+                    f"({int(hub.position[0])}, {int(hub.position[1])})"
                 )
 
 
@@ -45,3 +74,4 @@ class MapChecker:
             ) -> None:
         _ = DroneChecker(drone_list)
         _ = ConnectionChecker(conn_list, hub_list)
+        _ = HubChecker(hub_list)

@@ -1,4 +1,5 @@
 from py_utils import Parser, ArgParser
+from py_utils import ParseError
 from py_model import Drone, Hub, Connection
 from py_model import HubList, HubType, HubRole
 from py_checker import MapChecker
@@ -12,11 +13,15 @@ class Main:
         arg_parser = ArgParser()
         self.map_path = arg_parser.path
         parser = Parser(self.map_path)
-        (
-            self._drone_list,
-            self._hub_list,
-            self._conn_list
-        ) = parser.parse()
+        try:
+            (
+                self._drone_list,
+                self._hub_list,
+                self._conn_list
+            ) = parser.parse()
+        except ParseError as err:
+            self.logger.print_error(str(err))
+            raise Exception()
 
     def check_data(self) -> bool:
         try:
@@ -57,4 +62,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        print("Stopped")
