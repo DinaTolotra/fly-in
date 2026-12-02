@@ -1,8 +1,8 @@
-from utils import Parser, ArgParser
-from model import Drone, Hub, Connection
-from model import HubList, HubType, HubRole
+from py_utils import Parser, ArgParser
+from py_model import Drone, Hub, Connection
+from py_model import HubList, HubType, HubRole
 
-from logger import Logger
+from py_logger import Logger
 
 
 class Main:

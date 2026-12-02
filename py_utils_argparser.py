@@ -1,7 +1,7 @@
 import argparse
 
 from pathlib import Path
-import config
+import py_config
 
 
 class ArgParser:
@@ -14,7 +14,7 @@ class ArgParser:
             "map_file",
             nargs="?",
             type=Path,
-            default=config.config.map_path_str,
+            default=py_config.config.map_path_str,
             help="map file to inspect (default: %(default)s)",
         )
         self.arg = self.parser.parse_args()

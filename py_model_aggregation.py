@@ -1,4 +1,4 @@
-from model_base import Hub
+from py_model_base import Hub
 
 
 class HubList:

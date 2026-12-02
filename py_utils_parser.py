@@ -2,8 +2,8 @@ from pathlib import Path
 from os import access, R_OK
 import re
 
-from model import Hub, Connection, Drone
-from model import HubRole, HubType, HubList
+from py_model import Hub, Connection, Drone
+from py_model import HubRole, HubType, HubList
 
 
 class ParseError(Exception):

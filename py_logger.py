@@ -1,5 +1,5 @@
-from model import Drone, Hub, Connection
-from model import HubList, HubRole, HubType
+from py_model import Drone, Hub, Connection
+from py_model import HubList, HubRole, HubType
 
 
 class Logger:
