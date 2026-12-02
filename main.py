@@ -23,6 +23,9 @@ class Main:
     def log_hub_list(self) -> None:
         self.logger.print_hub(self._hub_list)
 
+    def log_connection_list(self) -> None:
+        self.logger.print_connection(self._conn_list)
+
     @property
     def drone_list(self) -> list[Drone]:
         return self._drone_list
@@ -33,6 +36,7 @@ def main():
     app = Main()
     app.log_drone_list()
     app.log_hub_list()
+    app.log_connection_list()
 
 
 if __name__ == "__main__":

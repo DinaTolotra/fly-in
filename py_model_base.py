@@ -76,6 +76,21 @@ class Connection(BaseModel):
     second: Annotated[Hub, Field()]
     max_link_capacity: Annotated[int, Field(default=1, ge=1)]
 
+    def __str__(self) -> str:
+        if self.first.hub_id < self.second.hub_id:
+            return (
+                f"#{self.connection_id:02d}"
+                f" hub#{self.first.hub_id:02d}"
+                f" -{self.max_link_capacity}->"
+                f" hub#{self.second.hub_id:02d}"
+            )
+        return (
+            f"#{self.connection_id:02d}"
+            f" hub#{self.second.hub_id:02d}"
+            f" -{self.max_link_capacity}->"
+            f" hub#{self.first.hub_id:02d}"
+        )
+
     def __hash__(self) -> int:
         return hash((self.first, self.second))
 

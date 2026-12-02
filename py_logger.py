@@ -21,3 +21,9 @@ class Logger:
             elif hub == hub_list.end_hub:
                 continue
             print(f" + hub: \t{hub}")
+
+    def print_connection(self, conn_list: list[Connection]) -> None:
+        print("\nConnection:")
+        print(f" + count: \t{len(conn_list)}")
+        for conn in conn_list:
+            print(f" + connection: \t{conn}")
