@@ -26,7 +26,7 @@ class Main:
                 self._conn_list
             )
         except ValueError as err:
-            print("ERROR: invalid map: " + str(err))
+            self.logger.print_error(f"invalid map: {err}")
             return False
         return True
 

@@ -34,3 +34,6 @@ class Logger:
             print("✓ Valide")
         else:
             print("✗ Invalide")
+
+    def print_error(self, msg: str) -> None:
+        print(f"\nERROR: {msg}")

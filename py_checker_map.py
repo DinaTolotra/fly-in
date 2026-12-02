@@ -33,7 +33,7 @@ class ConnectionChecker:
             except KeyError:
                 raise ValueError(
                     "redundant connection between "
-                    f"#{conn.first.hub_id} #{conn.second.hub_id}"
+                    f"#{conn.first.hub_id} and #{conn.second.hub_id}"
                 )
 
 
