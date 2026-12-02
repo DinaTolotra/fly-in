@@ -140,11 +140,6 @@ class Parser():
                 "first non-comment line must be drone count"
             )
         drone_count = int(match.group("nb"))
-        if drone_count < 2:
-            raise ParseError(
-                self.file.absolute().name, line_nb,
-                "drone count must be greater or equal than 2"
-            )
         return drone_count
 
     def get_connection(
