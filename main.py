@@ -1,8 +1,9 @@
-from py_utils import Parser, ArgParser
+from py_utils import Parser, ArgParser, Graph
 from py_utils import ParseError
-from py_model import Drone, Hub, Connection
-from py_model import HubList, HubType, HubRole
 from py_checker import MapChecker
+from py_model import Path
+from py_algo import Algo
+
 
 from py_logger import Logger
 
@@ -22,11 +23,21 @@ class Main:
         except ParseError as err:
             self.logger.print_error(str(err))
             raise Exception()
+        self._graph = Graph(
+            self._drone_list,
+            self._hub_list,
+            self._conn_list
+        )
+        self._algo = Algo(
+            self._graph.matrix,
+            self._hub_list.start_hub.hub_id,
+            self._hub_list.end_hub.hub_id
+        )
 
     def check_data(self) -> bool:
         try:
             _ = MapChecker(
-                self.drone_list,
+                self._drone_list,
                 self._hub_list,
                 self._conn_list
             )
@@ -35,8 +46,15 @@ class Main:
             return False
         return True
 
+    def get_top_k_path(self, k: int) -> list[Path]:
+        shortest_path = self._algo._yen_algo(k)
+        path: list[Path] = []
+        for p, d in shortest_path:
+            path.append(Path(p, int(d), self._hub_list, self._conn_list))
+        return path
+
     def log_drone_list(self) -> None:
-        self.logger.print_drone(self.drone_list)
+        self.logger.print_drone(self._drone_list)
 
     def log_hub_list(self) -> None:
         self.logger.print_hub(self._hub_list)
@@ -46,10 +64,6 @@ class Main:
 
     def log_map_validity(self) -> None:
         self.logger.print_map_validity(self.check_data())
-
-    @property
-    def drone_list(self) -> list[Drone]:
-        return self._drone_list
 
 
 def main():
