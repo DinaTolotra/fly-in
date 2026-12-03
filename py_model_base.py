@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field
 from typing import Annotated, Optional
 from enum import Enum
 from math import inf
+from abc import ABC
 
 
 class HubRole(Enum):
@@ -98,15 +99,22 @@ class Connection(BaseModel):
 class Drone:
     last_id = 0
 
+    class Action(ABC):
+        def __init__(self) -> None:
+            super().__init__()
+
     def __init__(self, start_hub: Hub) -> None:
         self._id = Drone.last_id
         Drone.last_id += 1
-        self._action_list: list[str] = []
+        self._action_list: list[Drone.Action] = []
         self.current_hub: Hub = start_hub
 
     @property
     def id(self) -> int:
         return self._id
 
-    def do(self, action: str) -> None:
+    def get_action(self, index: int) -> Action:
+        return self._action_list[index]
+
+    def do(self, action: Action) -> None:
         self._action_list.append(action)
