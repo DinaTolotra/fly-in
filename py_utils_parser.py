@@ -118,7 +118,7 @@ class Parser():
         )
 
         drone_list = [
-            Drone() for _ in range(drone_count)
+            Drone(hub_list.start_hub) for _ in range(drone_count)
         ]
 
         return (

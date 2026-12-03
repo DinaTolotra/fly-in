@@ -1,0 +1,53 @@
+from py_model import Drone, Connection
+from py_model import SimulationModel
+from py_model import HubList
+from py_model import Path
+
+
+class Simulation:
+    def __init__(
+            self,
+            drone_list: list[Drone],
+            hub_list: HubList,
+            conn_list: list[Connection],
+            path_list: list[Path]
+            ) -> None:
+        self._drone_list = drone_list
+        self._hub_list = hub_list
+        self._conn_list = conn_list
+        self._path_list = path_list
+        self._tour_count = max(
+            self._path_list,
+            key=lambda p: p.cost
+        ).cost + len(self._drone_list)
+        self._sim_data = SimulationModel(
+            self._tour_count,
+            self._hub_list,
+            self._conn_list
+        )
+
+    def _make_drone_follow_path(self, drone: Drone, path: Path) -> int:
+        tour = 0
+        connection_in_path = [
+            h_or_c for h_or_c in path.path if isinstance(h_or_c, Connection)
+        ]
+        for h_or_c in connection_in_path:
+            conn = h_or_c
+            if conn.first.hub_id == drone._current_hub.hub_id:
+                next_hub = conn.second
+            else:
+                next_hub = conn.first
+            capacity = self._sim_data.get_hub_cpt(next_hub.hub_id, tour)
+            while capacity <= 0 and tour < self._tour_count:
+                drone.do(f"wait at #{drone._current_hub.hub_id}")
+                tour += 1
+                capacity = self._sim_data.get_hub_cpt(next_hub.hub_id, tour)
+            if tour == self._tour_count:
+                return -1
+            self._sim_data.decrement_hub_cpt(
+                next_hub.hub_id, tour
+            )
+            drone._current_hub = next_hub
+            drone.do(f"moving to #{next_hub.hub_id}")
+            tour += 1
+        return tour

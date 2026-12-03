@@ -1,0 +1,55 @@
+from py_model import HubList, Connection
+
+import numpy as np
+
+
+class SimulationModel:
+    def __init__(
+            self,
+            tour_count: int,
+            hub_list: HubList,
+            conn_list: list[Connection]
+            ) -> None:
+        hub_count = len(hub_list)
+        self._hub_list = hub_list
+        self._conn_list = conn_list
+        self._tour_count = tour_count + 2
+        self._hub_per_tour = np.zeros((hub_count, self._tour_count), float)
+        self._conn_per_tour = np.zeros(
+            (hub_count, hub_count, self._tour_count)
+        )
+        for hub in self._hub_list.data:
+            self._hub_per_tour[hub.hub_id][:] = hub.max_drone
+        for conn in self._conn_list:
+            i1 = conn.first.hub_id
+            i2 = conn.second.hub_id
+            self._conn_per_tour[i1][i2][:] = conn.max_link_capacity
+            self._conn_per_tour[i2][i1][:] = conn.max_link_capacity
+
+    def get_hub_cpt(self, hub_id: int, tour: int) -> float:
+        if not (0 <= tour < self._tour_count):
+            raise ValueError("tour out of range")
+        if not (0 <= hub_id < len(self._hub_list)):
+            raise ValueError("invalid hub id")
+        return self._hub_per_tour[hub_id][tour]
+
+    def get_conn_cpt(self, conn: Connection, tour: int) -> int:
+        if not (0 <= tour < self._tour_count):
+            raise ValueError("tour out of range")
+        i1 = conn.first.hub_id
+        i2 = conn.second.hub_id
+        return self._conn_per_tour[i1][i2][tour]
+
+    def decrement_hub_cpt(self, hub_id: int, tour: int) -> None:
+        if not (0 <= tour < self._tour_count):
+            raise ValueError("tour out of range")
+        if not (0 <= hub_id < len(self._hub_list)):
+            raise ValueError("invalid hub id")
+        self._hub_per_tour[hub_id][tour] -= 1
+
+    def decrement_conn_cpt(self, conn: Connection, tour: int) -> None:
+        if not (0 <= tour < self._tour_count):
+            raise ValueError("tour out of range")
+        i1 = conn.first.hub_id
+        i2 = conn.second.hub_id
+        self._conn_per_tour[i1][i2][tour] -= 1

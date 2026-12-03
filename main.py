@@ -3,6 +3,7 @@ from py_utils import ParseError
 from py_checker import MapChecker
 from py_model import Path
 from py_algo import Algo
+from py_algo import Simulation
 
 
 from py_logger import Logger
@@ -33,6 +34,13 @@ class Main:
             self._hub_list.start_hub.hub_id,
             self._hub_list.end_hub.hub_id
         )
+        self._path = self.get_top_k_path(5)
+        self._simulator = Simulation(
+            self._drone_list,
+            self._hub_list,
+            self._conn_list,
+            self._path
+        )
 
     def check_data(self) -> bool:
         try:
@@ -45,6 +53,20 @@ class Main:
             self.logger.print_error(f"invalid map: {err}")
             return False
         return True
+
+    def simulate_all_drone(self) -> None:
+        print("\nDrone simulation")
+        for drone in self._drone_list:
+            tour = self._simulator._make_drone_follow_path(
+                drone, self._path[0]
+            )
+            print(
+                f" + drone #{drone.id} "
+                f"took {tour} tour(s) to take {self._path[0]}"
+            )
+            print(
+                f" + action: {';'.join(drone._action_list)}"
+            )
 
     def get_top_k_path(self, k: int) -> list[Path]:
         shortest_path = self._algo._yen_algo(k)
@@ -73,8 +95,7 @@ def main():
     app.log_hub_list()
     app.log_connection_list()
     app.log_map_validity()
-    for path in app.get_top_k_path(5):
-        print(path)
+    app.simulate_all_drone()    
 
 
 if __name__ == "__main__":

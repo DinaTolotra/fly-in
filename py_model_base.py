@@ -98,9 +98,15 @@ class Connection(BaseModel):
 class Drone:
     last_id = 0
 
-    def __init__(self) -> None:
+    def __init__(self, start_hub: Hub) -> None:
         self._id = Drone.last_id
+        Drone.last_id += 1
+        self._action_list: list[str] = []
+        self._current_hub: Hub = start_hub
 
     @property
     def id(self) -> int:
         return self._id
+
+    def do(self, action: str) -> None:
+        self._action_list.append(action)

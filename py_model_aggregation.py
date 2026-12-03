@@ -66,6 +66,14 @@ class Path:
             self._path.append(conn)
         self._path.append(hub_list.end_hub)
 
+    @property
+    def cost(self) -> int:
+        return self._cost
+
+    @property
+    def path(self) -> list[Hub | Connection]:
+        return self._path
+
     def __str__(self) -> str:
         return " ".join([
             f"#{elem.hub_id}"
