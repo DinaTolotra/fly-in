@@ -73,6 +73,8 @@ def main():
     app.log_hub_list()
     app.log_connection_list()
     app.log_map_validity()
+    for path in app.get_top_k_path(5):
+        print(path)
 
 
 if __name__ == "__main__":

@@ -65,3 +65,11 @@ class Path:
             self._path.append(h1)
             self._path.append(conn)
         self._path.append(hub_list.end_hub)
+
+    def __str__(self) -> str:
+        return " ".join([
+            f"#{elem.hub_id}"
+            if isinstance(elem, Hub)
+            else f"--[{int(elem.second.hub_type.cost)}]-->"
+            for elem in self._path
+        ])
