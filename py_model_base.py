@@ -23,7 +23,7 @@ class HubType(Enum):
         elif self == HubType.NORMAL:
             return 1.
         elif self == HubType.RESTRICTED:
-            return 2.
+            return 1.
         elif self == HubType.BLOCKED:
             return inf
         else:

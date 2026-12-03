@@ -70,6 +70,7 @@ class Path:
         return " ".join([
             f"#{elem.hub_id}"
             if isinstance(elem, Hub)
-            else f"--[{int(elem.second.hub_type.cost)}]-->"
+            else f"--[{int(elem.second.hub_type.cost)}]"
+            f"[P{int(elem.second.hub_type.priority)}]-->"
             for elem in self._path
         ])
