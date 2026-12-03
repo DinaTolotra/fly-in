@@ -4,9 +4,9 @@ from py_checker import MapChecker
 from py_model import Path
 from py_algo import Algo
 from py_algo import Simulation
-
-
 from py_logger import Logger
+
+from collections.abc import Generator
 
 
 class Main:
@@ -54,19 +54,29 @@ class Main:
             return False
         return True
 
+    def get_path(self) -> Generator[Path, None, None]:
+        path_count = len(self._path)
+        while True:
+            for i in range(path_count):
+                p1 = self._path[i]
+                p2 = None
+                diff = 0
+                if i < path_count - 1:
+                    p2 = self._path[i + 1]
+                    diff = p2.cost - p1.cost
+                yield p1
+                for _ in range(diff - 1):
+                    yield p1
+
     def simulate_all_drone(self) -> None:
         print("\nDrone simulation")
+        path_it = self.get_path()
         for drone in self._drone_list:
             tour = self._simulator.make_drone_follow_path(
-                drone, self._path[0]
+                drone, next(path_it)
             )
-            print(
-                f" + drone #{drone.id} "
-                f"took {tour} tour(s) to take {self._path[0]}"
-            )
-            print(
-                f" + action: {';'.join(drone._action_list)}"
-            )
+            print(f" + drone #{drone.id} took {tour} tour(s)")
+            print(f" + action: {';'.join(drone._action_list)}")
 
     def get_top_k_path(self, k: int) -> list[Path]:
         shortest_path = self._algo._yen_algo(k)
@@ -95,11 +105,12 @@ def main():
     app.log_hub_list()
     app.log_connection_list()
     app.log_map_validity()
-    app.simulate_all_drone()    
+    app.simulate_all_drone()
 
 
 if __name__ == "__main__":
     try:
         main()
-    except Exception:
+    except Exception as err:
+        print(err)
         print("Stopped")
