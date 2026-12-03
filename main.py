@@ -76,7 +76,7 @@ class Main:
                 drone, next(path_it)
             )
             print(f" + drone #{drone.id} took {tour} tour(s)")
-            print(f" + action: {';'.join(drone._action_list)}")
+            print(f" + action: {';'.join([str(act) for act in drone._action_list])}")
 
     def get_top_k_path(self, k: int) -> list[Path]:
         shortest_path = self._algo._yen_algo(k)

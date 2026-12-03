@@ -1,6 +1,7 @@
 from py_model import Drone
 from py_model import SimulationModel
 from py_model import HubList, ConnectionList
+from py_model import Moving, Waiting
 from py_model import Path
 
 
@@ -37,7 +38,7 @@ class Simulation:
             hub_cpt = self._sim_data.get_hub_cpt(next_hub.hub_id, tour)
             conn_cpt = self._sim_data.get_conn_cpt(curr_conn, tour)
             while (hub_cpt <= 0 or conn_cpt <= 0) and tour < self._tour_count:
-                drone.do(f"wait at #{drone.current_hub.hub_id}")
+                drone.do(Waiting(curr_hub))
                 tour += 1
                 hub_cpt = self._sim_data.get_hub_cpt(next_hub.hub_id, tour)
                 conn_cpt = self._sim_data.get_conn_cpt(curr_conn, tour)
@@ -46,6 +47,6 @@ class Simulation:
             self._sim_data.decrement_hub_cpt(next_hub.hub_id, tour)
             self._sim_data.decrement_conn_cpt(curr_conn, tour)
             drone.current_hub = next_hub
-            drone.do(f"moving to #{next_hub.hub_id}")
+            drone.do(Moving(curr_hub, next_hub))
             tour += 1
         return tour

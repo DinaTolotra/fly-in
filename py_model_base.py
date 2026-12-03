@@ -103,6 +103,9 @@ class Drone:
         def __init__(self) -> None:
             super().__init__()
 
+        def __str__(self) -> str:
+            return "action"
+
     def __init__(self, start_hub: Hub) -> None:
         self._id = Drone.last_id
         Drone.last_id += 1

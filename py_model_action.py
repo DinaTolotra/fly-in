@@ -7,13 +7,22 @@ class Moving(Drone.Action):
         self._src = src
         self._dst = dst
 
+    def __str__(self) -> str:
+        return f"moving from #{self._src.hub_id} to #{self._dst.hub_id}"
+
 
 class Waiting(Drone.Action):
     def __init__(self, at: Hub) -> None:
         super().__init__()
         self._position = at
 
+    def __str__(self) -> str:
+        return f"waiting at #{self._position.hub_id}"
+
 
 class Stopping(Drone.Action):
     def __init__(self) -> None:
         super().__init__()
+
+    def __str__(self) -> str:
+        return "stopping"
