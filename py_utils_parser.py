@@ -87,7 +87,7 @@ class Parser():
                 if has_end_hub:
                     raise ParseError(
                         self.file.absolute().name, line_nb,
-                        "duplicate start hub"
+                        "duplicate end hub"
                     )
                 else:
                     has_end_hub = True
@@ -294,16 +294,16 @@ class Parser():
     @staticmethod
     def _read_file(file: Path) -> list[str]:
         data: list[str]
-        with open(file, "r", encoding="utf-8") as f:
-            try:
+        try:
+            with open(file, "r", encoding="utf-8") as f:
                 data = f.readlines()
-            except UnicodeDecodeError as error:
-                raise RuntimeError("unexpected file encoding") from error
-            except KeyboardInterrupt as error:
-                raise RuntimeError("operation interupted by user") from error
-            except OSError as error:
-                raise RuntimeError("system-level I/O error occured") from error
-        return data
+            return data
+        except UnicodeDecodeError as error:
+            raise RuntimeError("unexpected file encoding") from error
+        except KeyboardInterrupt as error:
+            raise RuntimeError("operation interupted by user") from error
+        except OSError as error:
+            raise RuntimeError("system-level I/O error occured") from error
 
     @staticmethod
     def _check_file_permission(file: Path) -> bool:

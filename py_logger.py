@@ -28,12 +28,5 @@ class Logger:
         for conn in conn_list.data:
             print(f" + connection: \t{conn}")
 
-    def print_map_validity(self, is_valide: bool) -> None:
-        print("\nMap validity: ", end="")
-        if is_valide:
-            print("✓ Valide")
-        else:
-            print("✗ Invalide")
-
     def print_error(self, msg: str) -> None:
         print(f"\nERROR: {msg}")

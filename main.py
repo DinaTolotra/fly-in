@@ -21,9 +21,11 @@ class Main:
                 self._hub_list,
                 self._conn_list
             ) = parser.parse()
+            if not self.check_data():
+                raise ValueError()
         except ParseError as err:
             self.logger.print_error(str(err))
-            raise Exception()
+            raise Exception(err)
         self._graph = Graph(
             self._drone_list,
             self._hub_list,
@@ -76,7 +78,10 @@ class Main:
                 drone, next(path_it)
             )
             print(f" + drone #{drone.id} took {tour} tour(s)")
-            print(f" + action: {';'.join([str(act) for act in drone._action_list])}")
+            print(
+                " + action: "
+                ';'.join([str(act) for act in drone._action_list])
+            )
 
     def get_top_k_path(self, k: int) -> list[Path]:
         shortest_path = self._algo._yen_algo(k)
@@ -94,9 +99,6 @@ class Main:
     def log_connection_list(self) -> None:
         self.logger.print_connection(self._conn_list)
 
-    def log_map_validity(self) -> None:
-        self.logger.print_map_validity(self.check_data())
-
 
 def main():
     print("Hello from fly-in!")
@@ -104,7 +106,6 @@ def main():
     app.log_drone_list()
     app.log_hub_list()
     app.log_connection_list()
-    app.log_map_validity()
     app.simulate_all_drone()
 
 

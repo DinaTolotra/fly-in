@@ -64,7 +64,7 @@ class Hub(BaseModel):
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Hub):
-            return NotImplemented()
+            return NotImplemented
         return self.hub_name == other.hub_name
 
     def __hash__(self) -> int:
