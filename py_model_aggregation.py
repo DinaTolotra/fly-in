@@ -110,4 +110,4 @@ class Path:
             f"--[{int(self._path[i + 1].hub_type.cost)}]"
             f"[P{int(self._path[i + 1].hub_type.priority)}]-->"
             for i in range(len(self._path) - 1)
-        ])
+        ]) + f" #{self._hub_list.end_hub.hub_id}"
