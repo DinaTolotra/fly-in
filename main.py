@@ -57,7 +57,7 @@ class Main:
     def simulate_all_drone(self) -> None:
         print("\nDrone simulation")
         for drone in self._drone_list:
-            tour = self._simulator._make_drone_follow_path(
+            tour = self._simulator.make_drone_follow_path(
                 drone, self._path[0]
             )
             print(

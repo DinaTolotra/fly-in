@@ -26,18 +26,18 @@ class Simulation:
             self._conn_list
         )
 
-    def _make_drone_follow_path(self, drone: Drone, path: Path) -> int:
+    def make_drone_follow_path(self, drone: Drone, path: Path) -> int:
         tour = 0
         for index in range(1, len(path.data)):
-            curr_hub = drone._current_hub
+            curr_hub = drone.current_hub
             next_hub = path.get_hub(index)
             curr_conn = self._conn_list.by_hub(curr_hub, next_hub)
             if curr_conn is None:
                 raise RuntimeError("invalid hub pair at path")
             hub_cpt = self._sim_data.get_hub_cpt(next_hub.hub_id, tour)
             conn_cpt = self._sim_data.get_conn_cpt(curr_conn, tour)
-            while hub_cpt <= 0 and conn_cpt <= 0 and tour < self._tour_count:
-                drone.do(f"wait at #{drone._current_hub.hub_id}")
+            while (hub_cpt <= 0 or conn_cpt <= 0) and tour < self._tour_count:
+                drone.do(f"wait at #{drone.current_hub.hub_id}")
                 tour += 1
                 hub_cpt = self._sim_data.get_hub_cpt(next_hub.hub_id, tour)
                 conn_cpt = self._sim_data.get_conn_cpt(curr_conn, tour)
@@ -45,7 +45,7 @@ class Simulation:
                 return -1
             self._sim_data.decrement_hub_cpt(next_hub.hub_id, tour)
             self._sim_data.decrement_conn_cpt(curr_conn, tour)
-            drone._current_hub = next_hub
+            drone.current_hub = next_hub
             drone.do(f"moving to #{next_hub.hub_id}")
             tour += 1
         return tour

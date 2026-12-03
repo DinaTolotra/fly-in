@@ -102,7 +102,7 @@ class Drone:
         self._id = Drone.last_id
         Drone.last_id += 1
         self._action_list: list[str] = []
-        self._current_hub: Hub = start_hub
+        self.current_hub: Hub = start_hub
 
     @property
     def id(self) -> int:
