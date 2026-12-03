@@ -2,8 +2,13 @@ from py_model_base import Hub, Connection
 
 
 class HubList:
-    def __init__(self, hubs: list[Hub], start_hub: Hub, end_hub: Hub) -> None:
-        self._data = hubs
+    def __init__(
+            self,
+            hub_list: list[Hub],
+            start_hub: Hub,
+            end_hub: Hub
+            ) -> None:
+        self._data = hub_list
         self._start_hub = start_hub
         self._end_hub = end_hub
         self._start_hub.max_drone = float("inf")
@@ -30,55 +35,79 @@ class HubList:
         return self._end_hub
 
 
+class ConnectionList:
+    def __init__(
+            self,
+            conn_list: list[Connection]
+            ) -> None:
+        self._data = conn_list
+        self._conn_dict = {
+            (conn.first.hub_id, conn.second.hub_id)
+            if conn.first.hub_id < conn.second.hub_id
+            else (conn.second.hub_id, conn.first.hub_id): conn
+            for conn in self._data
+        }
+
+    def by_id(self, id: int) -> Connection | None:
+        if 0 <= id < len(self):
+            return self.data[id]
+        return None
+
+    def by_hub(self, h1: Hub, h2: Hub) -> Connection | None:
+        if h1.hub_id < h2.hub_id:
+            return self._conn_dict.get((h1.hub_id, h2.hub_id), None)
+        else:
+            return self._conn_dict.get((h2.hub_id, h1.hub_id), None)
+
+    def __len__(self) -> int:
+        return len(self.data)
+
+    @property
+    def data(self) -> list[Connection]:
+        return self._data
+
+
 class Path:
     def __init__(
             self,
             path: list[int],
             cost: int,
             hub_list: HubList,
-            conn_list: list[Connection]
+            conn_list: ConnectionList
             ) -> None:
         self._hub_list = hub_list
         self._conn_list = conn_list
         self._path_raw = path
         self._cost = cost
-        self._path: list[Hub | Connection] = []
-        conn_dict = {
-            (conn.first, conn.second)
-            if conn.first.hub_id < conn.second.hub_id
-            else (conn.second, conn.first): conn
-            for conn in conn_list
-        }
-        for i in range(len(self._path_raw) - 1):
-            i1 = self._path_raw[i]
-            i2 = self._path_raw[i + 1]
-            h1 = hub_list.by_id(i1)
-            h2 = hub_list.by_id(i2)
-            if h1 is None or h2 is None:
-                raise RuntimeError("invalid hub id in raw path")
-            if i1 < i2:
-                conn = conn_dict.get((h1, h2), None)
-            else:
-                conn = conn_dict.get((h2, h1), None)
-            if conn is None:
-                raise RuntimeError("connection not found")
-            self._path.append(h1)
-            self._path.append(conn)
-        self._path.append(hub_list.end_hub)
+        self._path: list[Hub] = []
+        for hub_id in self._path_raw:
+            self._path.append(self._hub_list.data[hub_id])
 
     @property
     def cost(self) -> int:
         return self._cost
 
     @property
-    def path(self) -> list[Hub | Connection]:
+    def data(self) -> list[Hub]:
         return self._path
+
+    def get_hub(self, index: int) -> Hub:
+        if not (0 <= index < len(self._path)):
+            raise ValueError("index out of range")
+        return self._path[index]
+
+    def get_connection(self, index: int) -> Connection:
+        if not (0 <= index < len(self._path) - 1):
+            raise ValueError("index out of range")
+        conn = self._conn_list.by_hub(self._path[index], self._path[index + 1])
+        if conn is None:
+            raise RuntimeError("invalid connection found in path")
+        return conn
 
     def __str__(self) -> str:
         return " ".join([
-            f"#{elem.hub_id}"
-            if isinstance(elem, Hub)
-            else f"--[{int(elem.second.hub_type.cost)}]"
-            f"[P{int(elem.second.hub_type.priority)}]-->"
-            for elem in self._path
+            f"#{self._path[i].hub_id}"
+            f"--[{int(self._path[i + 1].hub_type.cost)}]"
+            f"[P{int(self._path[i + 1].hub_type.priority)}]-->"
+            for i in range(len(self._path) - 1)
         ])

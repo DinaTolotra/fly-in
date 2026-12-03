@@ -1,5 +1,5 @@
-from py_model import Drone, Connection
-from py_model import HubList
+from py_model import Drone
+from py_model import HubList, ConnectionList
 import py_config
 
 
@@ -20,7 +20,7 @@ class ConnectionChecker:
     """Check connection duplicate and self-loop
     """
 
-    def __init__(self, conn_list: list[Connection], hub_list: HubList) -> None:
+    def __init__(self, conn_list: ConnectionList, hub_list: HubList) -> None:
         conn_count = len(conn_list)
         hub_pair = {
             (h1, h2) if h1.hub_id < h2.hub_id else (h2, h1)
@@ -32,7 +32,7 @@ class ConnectionChecker:
         })
         if conn_count <= 0:
             raise ValueError("invalid connection count: at least 1 connection")
-        for conn in conn_list:
+        for conn in conn_list.data:
             try:
                 hub_pair.remove(
                     (conn.first, conn.second)
@@ -73,7 +73,7 @@ class MapChecker:
     def __init__(
             self, drone_list: list[Drone],
             hub_list: HubList,
-            conn_list: list[Connection]
+            conn_list: ConnectionList
             ) -> None:
         _ = DroneChecker(drone_list)
         _ = ConnectionChecker(conn_list, hub_list)

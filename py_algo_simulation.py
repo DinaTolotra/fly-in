@@ -1,6 +1,6 @@
-from py_model import Drone, Connection
+from py_model import Drone
 from py_model import SimulationModel
-from py_model import HubList
+from py_model import HubList, ConnectionList
 from py_model import Path
 
 
@@ -9,7 +9,7 @@ class Simulation:
             self,
             drone_list: list[Drone],
             hub_list: HubList,
-            conn_list: list[Connection],
+            conn_list: ConnectionList,
             path_list: list[Path]
             ) -> None:
         self._drone_list = drone_list
@@ -28,15 +28,8 @@ class Simulation:
 
     def _make_drone_follow_path(self, drone: Drone, path: Path) -> int:
         tour = 0
-        connection_in_path = [
-            h_or_c for h_or_c in path.path if isinstance(h_or_c, Connection)
-        ]
-        for h_or_c in connection_in_path:
-            conn = h_or_c
-            if conn.first.hub_id == drone._current_hub.hub_id:
-                next_hub = conn.second
-            else:
-                next_hub = conn.first
+        for index in range(1, len(path.data)):
+            next_hub = path.get_hub(index)
             capacity = self._sim_data.get_hub_cpt(next_hub.hub_id, tour)
             while capacity <= 0 and tour < self._tour_count:
                 drone.do(f"wait at #{drone._current_hub.hub_id}")

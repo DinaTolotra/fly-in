@@ -1,5 +1,5 @@
-from py_model import Drone, Hub, Connection
-from py_model import HubList, HubRole, HubType
+from py_model import Drone
+from py_model import HubList, ConnectionList
 
 
 class Logger:
@@ -22,10 +22,10 @@ class Logger:
                 continue
             print(f" + hub: \t{hub}")
 
-    def print_connection(self, conn_list: list[Connection]) -> None:
+    def print_connection(self, conn_list: ConnectionList) -> None:
         print("\nConnection:")
         print(f" + count: \t{len(conn_list)}")
-        for conn in conn_list:
+        for conn in conn_list.data:
             print(f" + connection: \t{conn}")
 
     def print_map_validity(self, is_valide: bool) -> None:

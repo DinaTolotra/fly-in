@@ -3,7 +3,8 @@ from os import access, R_OK
 import re
 
 from py_model import Hub, Connection, Drone
-from py_model import HubRole, HubType, HubList
+from py_model import HubRole, HubType
+from py_model import HubList, ConnectionList
 
 
 class ParseError(Exception):
@@ -44,10 +45,10 @@ class Parser():
 
     def parse(
         self,
-    ) -> tuple[list[Drone], HubList, list[Connection]]:
+    ) -> tuple[list[Drone], HubList, ConnectionList]:
         drone_count: int | None = None
-        hubs: dict[str, Hub] = {}
-        connections: list[Connection] = []
+        hub_dict: dict[str, Hub] = {}
+        conn_list: list[Connection] = []
         has_start_hub, has_end_hub = False, False
 
         for line_nb, raw_line in enumerate(self.data, start=1):
@@ -64,11 +65,11 @@ class Parser():
                     continue
 
             if line.startswith("connection:"):
-                connections.append(self.get_connection(line_nb, hubs))
+                conn_list.append(self.get_connection(line_nb, hub_dict))
                 continue
 
             hub = self.get_hub(line_nb)
-            if hub.hub_name in hubs:
+            if hub.hub_name in hub_dict:
                 raise ParseError(
                     self.file.absolute().name,
                     line_nb,
@@ -90,7 +91,7 @@ class Parser():
                     )
                 else:
                     has_end_hub = True
-            hubs[hub.hub_name] = hub
+            hub_dict[hub.hub_name] = hub
 
         if drone_count is None:
             raise ParseError(
@@ -112,7 +113,7 @@ class Parser():
             )
 
         hub_list = HubList(
-            list(hubs.values()),
+            list(hub_dict.values()),
             self.start_hub,
             self.end_hub
         )
@@ -124,7 +125,7 @@ class Parser():
         return (
             drone_list,
             hub_list,
-            connections
+            ConnectionList(conn_list)
         )
 
     def get_drone_count(self, line_nb: int) -> int:

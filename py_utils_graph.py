@@ -1,7 +1,7 @@
 import numpy as np
 
-from py_model import Drone, Connection
-from py_model import HubList
+from py_model import Drone
+from py_model import HubList, ConnectionList
 
 
 class Graph:
@@ -9,7 +9,7 @@ class Graph:
             self,
             drone_list: list[Drone],
             hub_list: HubList,
-            conn_list: list[Connection]
+            conn_list: ConnectionList
             ) -> None:
         self._drone_list = drone_list
         self._hub_list = hub_list
@@ -17,7 +17,7 @@ class Graph:
         hub_count = len(self._hub_list)
         self._matrix = np.full((hub_count, hub_count), np.inf)
         np.fill_diagonal(self._matrix, 0)
-        for conn in self._conn_list:
+        for conn in self._conn_list.data:
             i1 = conn.first.hub_id
             c1 = conn.first.hub_type.cost
             p1 = conn.first.hub_type.priority

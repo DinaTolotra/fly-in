@@ -1,4 +1,5 @@
-from py_model import HubList, Connection
+from py_model import HubList, ConnectionList
+from py_model import Connection
 
 import numpy as np
 
@@ -8,7 +9,7 @@ class SimulationModel:
             self,
             tour_count: int,
             hub_list: HubList,
-            conn_list: list[Connection]
+            conn_list: ConnectionList
             ) -> None:
         hub_count = len(hub_list)
         self._hub_list = hub_list
@@ -20,7 +21,7 @@ class SimulationModel:
         )
         for hub in self._hub_list.data:
             self._hub_per_tour[hub.hub_id][:] = hub.max_drone
-        for conn in self._conn_list:
+        for conn in self._conn_list.data:
             i1 = conn.first.hub_id
             i2 = conn.second.hub_id
             self._conn_per_tour[i1][i2][:] = conn.max_link_capacity
