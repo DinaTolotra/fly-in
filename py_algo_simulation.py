@@ -39,6 +39,7 @@ class Simulation:
             conn_cpt = self._sim_data.get_conn_cpt(curr_conn, tour)
             while (hub_cpt <= 0 or conn_cpt <= 0) and tour < self._tour_count:
                 drone.do(Waiting(curr_hub))
+                self._sim_data.decrement_hub_cpt(curr_hub.hub_id, tour)
                 tour += 1
                 hub_cpt = self._sim_data.get_hub_cpt(next_hub.hub_id, tour)
                 conn_cpt = self._sim_data.get_conn_cpt(curr_conn, tour)
