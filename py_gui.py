@@ -1,4 +1,4 @@
-from math import isfinite
+from math import cos, isfinite, pi, sin
 
 import pygame
 import pygame_gui
@@ -13,6 +13,13 @@ class GUI:
     START_COLOR = (65, 190, 110)
     END_COLOR = (225, 85, 85)
     TEXT_COLOR = (240, 240, 245)
+    DRONE_COLORS = (
+        (255, 205, 86),
+        (115, 220, 210),
+        (245, 145, 190),
+        (190, 160, 255),
+        (255, 155, 95),
+    )
 
     def __init__(
         self,
@@ -53,9 +60,10 @@ class GUI:
         if not hubs:
             return {}
 
-        left, top = 70, 100
+        left = 70
+        top = min(50, self.window_size[1] - 100)
         width = max(1, self.window_size[0] - 140)
-        height = max(1, self.window_size[1] - 170)
+        height = max(1, self.window_size[1] - top - 50)
         min_x = min(hub.position[0] for hub in hubs)
         max_x = max(hub.position[0] for hub in hubs)
         min_y = min(hub.position[1] for hub in hubs)
@@ -86,6 +94,32 @@ class GUI:
             )
             for hub in hubs
         }
+
+    def _draw_drone_markers(
+        self, positions: dict[int, tuple[int, int]]
+    ) -> None:
+        drones_by_hub: dict[int, list[Drone]] = {}
+        for drone in self._drone_list:
+            drones_by_hub.setdefault(
+                drone.current_hub.hub_id, []
+            ).append(drone)
+
+        for hub_id, drones in drones_by_hub.items():
+            hub_position = positions.get(hub_id)
+            if hub_position is None:
+                continue
+            marker_radius = max(27, 8 + len(drones) * 2)
+            for index, drone in enumerate(drones):
+                angle = 2 * pi * index / len(drones)
+                marker_position = (
+                    round(hub_position[0] + marker_radius * cos(angle)),
+                    round(hub_position[1] + marker_radius * sin(angle)),
+                )
+                color = self.DRONE_COLORS[drone.id % len(self.DRONE_COLORS)]
+                pygame.draw.circle(
+                    self.screen, self.BACKGROUND, marker_position, 7
+                )
+                pygame.draw.circle(self.screen, color, marker_position, 5)
 
     def _draw_graph(self) -> None:
         positions = self._screen_positions()
@@ -137,18 +171,27 @@ class GUI:
                 position[0] - 12, position[1] + 8, 24, 14
             )
             pygame.draw.circle(self.screen, color, position, 20)
-            pygame.draw.circle(self.screen, self.TEXT_COLOR, position, 20, 2)
-            pygame.draw.ellipse(self.screen, self.TEXT_COLOR, bottom_outer_rect)
+            pygame.draw.circle(
+                self.screen, self.TEXT_COLOR, position, 20, 2
+            )
+            pygame.draw.ellipse(
+                self.screen, self.TEXT_COLOR, bottom_outer_rect
+            )
             pygame.draw.ellipse(self.screen, self.BACKGROUND, bottom_rect)
             if isfinite(hub.max_drone):
-                cpt = self.small_font.render(str(int(hub.max_drone)), True, self.TEXT_COLOR)
-                self.screen.blit(cpt, (bottom_rect.left + 8, bottom_rect.top + 2))
-
+                cpt = self.small_font.render(
+                    str(int(hub.max_drone)), True, self.TEXT_COLOR
+                )
+                self.screen.blit(
+                    cpt, (bottom_rect.left + 8, bottom_rect.top + 2)
+                )
 
             hub_id = self.detail_font.render(
                 str(hub.hub_id), True, self.TEXT_COLOR
             )
             self.screen.blit(hub_id, hub_id.get_rect(center=position))
+
+        self._draw_drone_markers(positions)
 
     def run(self) -> None:
         while self.running:
