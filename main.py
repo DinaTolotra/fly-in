@@ -5,12 +5,14 @@ from py_model import Path
 from py_algo import Algo
 from py_algo import Simulation
 from py_logger import Logger
+from py_gui import GUI
 
 from collections.abc import Generator
 
 
 class Main:
     def __init__(self) -> None:
+        self.gui = GUI()
         self.logger = Logger()
         arg_parser = ArgParser()
         self.map_path = arg_parser.path
@@ -78,10 +80,10 @@ class Main:
                 drone, next(path_it)
             )
             print(f" + drone #{drone.id} took {tour} tour(s)")
-            print(
-                " + action: "
-                ';'.join([str(act) for act in drone._action_list])
-            )
+            print(" + action:", '; '.join([str(act) for act in drone._action_list]))
+    
+    def run(self) -> None:
+        self.gui.run()
 
     def get_top_k_path(self, k: int) -> list[Path]:
         shortest_path = self._algo._yen_algo(k)
@@ -107,6 +109,7 @@ def main():
     app.log_hub_list()
     app.log_connection_list()
     app.simulate_all_drone()
+    app.run()
 
 
 if __name__ == "__main__":
