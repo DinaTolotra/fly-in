@@ -12,7 +12,6 @@ from collections.abc import Generator
 
 class Main:
     def __init__(self) -> None:
-        self.gui = GUI()
         self.logger = Logger()
         arg_parser = ArgParser()
         self.map_path = arg_parser.path
@@ -44,6 +43,11 @@ class Main:
             self._hub_list,
             self._conn_list,
             self._path
+        )
+        self.gui = GUI(
+            self._drone_list,
+            self._hub_list,
+            self._conn_list
         )
 
     def check_data(self) -> bool:
