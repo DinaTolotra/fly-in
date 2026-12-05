@@ -106,11 +106,10 @@ class Drone:
         def __str__(self) -> str:
             return "action"
 
-    def __init__(self, start_hub: Hub) -> None:
+    def __init__(self) -> None:
         self._id = Drone.last_id
         Drone.last_id += 1
         self._action_list: list[Drone.Action] = []
-        self.current_hub: Hub = start_hub
 
     @property
     def id(self) -> int:

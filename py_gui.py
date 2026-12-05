@@ -3,7 +3,12 @@ from math import cos, isfinite, pi, sin
 import pygame
 import pygame_gui
 
-from py_model import ConnectionList, HubList, Drone
+from py_model import (
+    ConnectionList,
+    Drone,
+    DronePositionTracker,
+    HubList,
+)
 
 
 class GUI:
@@ -26,6 +31,7 @@ class GUI:
         drone_list: list[Drone],
         hub_list: HubList,
         conn_list: ConnectionList,
+        position_tracker: DronePositionTracker,
         window_size: tuple[int, int] = (1920, 1080),
         title: str = "Fly-In",
     ) -> None:
@@ -35,6 +41,7 @@ class GUI:
         self._drone_list = drone_list
         self._hub_list = hub_list
         self._conn_list = conn_list
+        self._position_tracker = position_tracker
 
         self.running = True
         self.window_size = window_size
@@ -101,7 +108,7 @@ class GUI:
         drones_by_hub: dict[int, list[Drone]] = {}
         for drone in self._drone_list:
             drones_by_hub.setdefault(
-                drone.current_hub.hub_id, []
+                self._position_tracker.position_of(drone).hub_id, []
             ).append(drone)
 
         for hub_id, drones in drones_by_hub.items():

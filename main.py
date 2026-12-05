@@ -47,7 +47,8 @@ class Main:
         self.gui = GUI(
             self._drone_list,
             self._hub_list,
-            self._conn_list
+            self._conn_list,
+            self._simulator.position_tracker,
         )
 
     def check_data(self) -> bool:

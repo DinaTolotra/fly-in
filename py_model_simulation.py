@@ -1,7 +1,25 @@
 from py_model import HubList, ConnectionList
 from py_model import Connection
+from py_model_base import Drone, Hub
 
 import numpy as np
+
+
+class DronePositionTracker:
+    def __init__(
+        self, drone_list: list[Drone], initial_hub: Hub
+    ) -> None:
+        self._positions = {
+            drone: initial_hub for drone in drone_list
+        }
+
+    def position_of(self, drone: Drone) -> Hub:
+        return self._positions[drone]
+
+    def move(self, drone: Drone, hub: Hub) -> None:
+        if drone not in self._positions:
+            raise ValueError(f"unknown drone: {drone.id}")
+        self._positions[drone] = hub
 
 
 class SimulationModel:

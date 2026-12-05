@@ -1,5 +1,5 @@
 from py_model import Drone
-from py_model import SimulationModel
+from py_model import SimulationModel, DronePositionTracker
 from py_model import HubList, ConnectionList
 from py_model import Moving, Waiting
 from py_model import Path
@@ -26,11 +26,19 @@ class Simulation:
             self._hub_list,
             self._conn_list
         )
+        self._position_tracker = DronePositionTracker(
+            self._drone_list,
+            self._hub_list.start_hub,
+        )
+
+    @property
+    def position_tracker(self) -> DronePositionTracker:
+        return self._position_tracker
 
     def make_drone_follow_path(self, drone: Drone, path: Path) -> int:
         tour = 0
         for index in range(1, len(path.data)):
-            curr_hub = drone.current_hub
+            curr_hub = self._position_tracker.position_of(drone)
             next_hub = path.get_hub(index)
             curr_conn = self._conn_list.by_hub(curr_hub, next_hub)
             if curr_conn is None:
@@ -47,7 +55,7 @@ class Simulation:
                 return -1
             self._sim_data.decrement_hub_cpt(next_hub.hub_id, tour)
             self._sim_data.decrement_conn_cpt(curr_conn, tour)
-            drone.current_hub = next_hub
+            self._position_tracker.move(drone, next_hub)
             drone.do(Moving(curr_hub, next_hub))
             tour += 1
         return tour
