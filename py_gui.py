@@ -136,18 +136,19 @@ class GUI:
             if first is None or second is None:
                 continue
             pygame.draw.line(self.screen, c.EDGE_COLOR, first, second, 3)
-            midpoint = (
-                ((second[0] - first[0]) // 3) + first[0],
-                ((second[1] - first[1]) // 3) + first[1]
-            )
-            capacity = self.detail_font.render(
-                f"{connection.max_link_capacity}",
-                True,
-                c.TEXT_COLOR,
-            )
-            pygame.draw.circle(self.screen, c.EDGE_COLOR, midpoint, 10)
-            pygame.draw.circle(self.screen, c.BACKGROUND, midpoint, 8)
-            self.screen.blit(capacity, capacity.get_rect(center=midpoint))
+            if connection.max_link_capacity > 1:
+                midpoint = (
+                    ((second[0] - first[0]) // 2) + first[0],
+                    ((second[1] - first[1]) // 2) + first[1]
+                )
+                capacity = self.detail_font.render(
+                    f"{connection.max_link_capacity}",
+                    True,
+                    c.TEXT_COLOR,
+                )
+                pygame.draw.circle(self.screen, c.EDGE_COLOR, midpoint, 10)
+                pygame.draw.circle(self.screen, c.BACKGROUND, midpoint, 8)
+                self.screen.blit(capacity, capacity.get_rect(center=midpoint))
 
         for hub in self._hub_list.data:
             position = positions[hub.hub_id]
@@ -171,22 +172,22 @@ class GUI:
             pygame.draw.circle(
                 self.screen, c.TEXT_COLOR, position, 20, 2
             )
-            pygame.draw.ellipse(
-                self.screen, c.TEXT_COLOR, bottom_outer_rect
-            )
-            pygame.draw.ellipse(self.screen, c.BACKGROUND, bottom_rect)
-            if isfinite(hub.max_drone):
-                cpt = self.small_font.render(
-                    str(int(hub.max_drone)), True, c.TEXT_COLOR
-                )
-                self.screen.blit(
-                    cpt, (bottom_rect.left + 8, bottom_rect.top + 2)
-                )
-
             hub_id = self.detail_font.render(
                 str(hub.hub_id), True, c.TEXT_COLOR
             )
             self.screen.blit(hub_id, hub_id.get_rect(center=position))
+            if isfinite(hub.max_drone) and hub.max_drone > 1:
+                pygame.draw.ellipse(
+                    self.screen, c.TEXT_COLOR, bottom_outer_rect
+                )
+                pygame.draw.ellipse(self.screen, c.BACKGROUND, bottom_rect)
+                if isfinite(hub.max_drone):
+                    cpt = self.small_font.render(
+                        str(int(hub.max_drone)), True, c.TEXT_COLOR
+                    )
+                    self.screen.blit(
+                        cpt, (bottom_rect.left + 8, bottom_rect.top + 2)
+                    )
 
         self._draw_drone_markers(positions, time_delta)
 
