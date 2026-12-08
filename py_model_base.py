@@ -57,10 +57,7 @@ class Hub(BaseModel):
     max_drone: Annotated[float, Field(default=1, ge=1)]
 
     def __str__(self) -> str:
-        return (
-            f"#{self.hub_id:02d} {self.hub_name} "
-            f"({int(self.position[0])}, {int(self.position[1])})"
-        )
+        return self.hub_name
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Hub):
@@ -78,18 +75,9 @@ class Connection(BaseModel):
     max_link_capacity: Annotated[int, Field(default=1, ge=1)]
 
     def __str__(self) -> str:
-        if self.first.hub_id < self.second.hub_id:
-            return (
-                f"#{self.connection_id:02d}"
-                f" hub#{self.first.hub_id:02d}"
-                f" -{self.max_link_capacity}->"
-                f" hub#{self.second.hub_id:02d}"
-            )
         return (
-            f"#{self.connection_id:02d}"
-            f" hub#{self.second.hub_id:02d}"
-            f" -{self.max_link_capacity}->"
-            f" hub#{self.first.hub_id:02d}"
+            f"{self.first}-"
+            f"{self.second}"
         )
 
     def __hash__(self) -> int:

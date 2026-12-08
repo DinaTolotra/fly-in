@@ -58,9 +58,9 @@ class Simulation:
             self._sim_data.decrement_hub_cpt(next_hub.hub_id, tour)
             self._sim_data.decrement_conn_cpt(curr_conn, tour)
             self._position_tracker.move(drone, next_hub)
+            drone.do(Moving(curr_hub, next_hub, curr_conn))
             if curr_hub.hub_type == HubType.RESTRICTED:
-                drone.do(Waiting(curr_hub))
+                drone.do(Waiting(next_hub, True))
                 sub_tour += 1
-            drone.do(Moving(curr_hub, next_hub))
             tour += 1
         return tour + sub_tour

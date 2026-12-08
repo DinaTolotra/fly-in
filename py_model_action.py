@@ -1,11 +1,12 @@
-from py_model_base import Hub, Drone
+from py_model_base import Hub, Drone, Connection
 
 
 class Moving(Drone.Action):
-    def __init__(self, src: Hub, dst: Hub) -> None:
+    def __init__(self, src: Hub, dst: Hub, conn: Connection) -> None:
         super().__init__()
         self._src = src
         self._dst = dst
+        self._conn = conn
 
     @property
     def position(self) -> Hub:
@@ -15,14 +16,16 @@ class Moving(Drone.Action):
     def target(self) -> Hub:
         return self._dst
 
-    def __str__(self) -> str:
-        return f"moving from #{self._src.hub_id} to #{self._dst.hub_id}"
+    @property
+    def connection(self) -> Connection:
+        return self._conn
 
 
 class Waiting(Drone.Action):
-    def __init__(self, at: Hub) -> None:
+    def __init__(self, at: Hub, restricted: bool = False) -> None:
         super().__init__()
         self._position = at
+        self._restricted = restricted
 
     @property
     def position(self) -> Hub:
@@ -32,5 +35,6 @@ class Waiting(Drone.Action):
     def target(self) -> Hub:
         return self._position
 
-    def __str__(self) -> str:
-        return f"waiting at #{self._position.hub_id}"
+    @property
+    def is_restricted(self) -> bool:
+        return self._restricted

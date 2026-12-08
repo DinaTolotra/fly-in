@@ -1,11 +1,11 @@
-from py_utils import Parser, ArgParser, Graph
-from py_utils import ParseError
+from py_utils import Parser, ArgParser, Graph, ParseError
 from py_checker import MapChecker
 from py_model import Path, Waiting
-from py_algo import Algo
-from py_algo import Simulation
+from py_model import TurnTracker
+from py_model import Moving, Waiting
+from py_model import HubType, Drone
+from py_algo import Algo, Simulation
 from py_logger import Logger
-from py_gui import GUI
 
 from collections.abc import Generator
 
@@ -15,7 +15,6 @@ class Main:
         self.logger = Logger()
         arg_parser = ArgParser()
         self.map_path = arg_parser.path
-        self.is_gui = arg_parser.gui
         parser = Parser(self.map_path)
         try:
             (
@@ -45,13 +44,6 @@ class Main:
             self._conn_list,
             self._path
         )
-        if self.is_gui:
-            self.gui = GUI(
-                self._drone_list,
-                self._hub_list,
-                self._conn_list,
-                map_name=self.map_path.name,
-            )
 
     def check_data(self) -> bool:
         try:
@@ -83,26 +75,29 @@ class Main:
         path_it = self.get_path()
 
         for drone in self._drone_list:
-            tour = self._simulator.make_drone_follow_path(
+            self._simulator.make_drone_follow_path(
                 drone, next(path_it)
             )
-            print(f" + drone #{drone.id} took {tour} tour(s)")
-            # print(" + action:", '; '.join(
-            #     [str(act) for act in drone._action_list]
-            # ))
 
-        last_drone = max(
-            self._drone_list,
-            key=lambda drone: drone.action_count
-        )
-        for drone in self._drone_list:
-            last_hub = drone.get_action(drone.action_count - 1).target
-            for _ in range(drone.action_count, last_drone.action_count + 1):
-                drone.do(Waiting(last_hub))
+    def _print_action(self, drone: Drone, action: Drone.Action) -> None:
+        if isinstance(action, Moving):
+            if action.target.hub_type == HubType.RESTRICTED:
+                print(f"D{drone.id}-{action.connection}", end=" ")
+            print(f"D{drone.id}-{action.target}", end=" ")
+        elif isinstance(action, Waiting):
+            if action.is_restricted:
+                print(f"D{drone.id}-{action.target.hub_name}", end=" ")
 
     def run(self) -> None:
-        if self.is_gui:
-            self.gui.run()
+        turn_tracker = TurnTracker(self._drone_list)
+
+        for turn in range(turn_tracker.max_turn):
+            turn_action = turn_tracker.get_action(turn)
+            print(f"T{turn + 1}", end=" ")
+            for drone in turn_action:
+                action = turn_action[drone]
+                self._print_action(drone, action)
+            print()
 
     def get_top_k_path(self, k: int) -> list[Path]:
         shortest_path = self._algo.yen_algo(k)
@@ -111,22 +106,10 @@ class Main:
             path.append(Path(p, int(d), self._hub_list, self._conn_list))
         return path
 
-    def log_drone_list(self) -> None:
-        self.logger.print_drone(self._drone_list)
-
-    def log_hub_list(self) -> None:
-        self.logger.print_hub(self._hub_list)
-
-    def log_connection_list(self) -> None:
-        self.logger.print_connection(self._conn_list)
-
 
 def main():
     print("Hello from fly-in!")
     app = Main()
-    app.log_drone_list()
-    app.log_hub_list()
-    app.log_connection_list()
     app.simulate_all_drone()
     app.run()
 

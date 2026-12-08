@@ -69,10 +69,8 @@ class ConnectionList:
 
 class Path:
     def __init__(
-            self,
-            path: list[int],
-            cost: int,
-            hub_list: HubList,
+            self, path: list[int],
+            cost: int, hub_list: HubList,
             conn_list: ConnectionList
             ) -> None:
         self._hub_list = hub_list
@@ -135,3 +133,23 @@ class DroneActionTracker:
         if 0 <= action_index < drone.action_count:
             return drone.get_action(action_index)
         return None
+
+class TurnTracker:
+    def __init__(self, drone_list: list[Drone]) -> None:
+        self._turn = 0
+        self._drone_list = drone_list
+        self._max_turn = max(
+            self._drone_list,
+            key=lambda drone: drone.action_count
+        ).action_count
+
+    @property
+    def max_turn(self) -> int:
+        return self._max_turn
+
+    def get_action(self, turn: int) -> dict[Drone, Drone.Action]:
+        return {
+            drone: drone.get_action(turn)
+            for drone in self._drone_list
+            if turn < drone.action_count
+        }
