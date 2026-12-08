@@ -85,8 +85,10 @@ class Main:
                 drone, next(path_it)
             )
             print(f" + drone #{drone.id} took {tour} tour(s)")
-            print(" + action:", '; '.join([str(act) for act in drone._action_list]))
-    
+            print(" + action:", '; '.join(
+                [str(act) for act in drone._action_list]
+            ))
+
     def run(self) -> None:
         self.gui.run()
 

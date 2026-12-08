@@ -44,9 +44,9 @@ class GUI:
         self._position_tracker = position_tracker
 
         self.running = True
-        self.window_size = window_size
+        self._window_size = window_size
         self.screen = pygame.display.set_mode(
-            window_size, pygame.FULLSCREEN
+            window_size, pygame.RESIZABLE
         )
         self.clock = pygame.time.Clock()
         self.ui_manager = pygame_gui.UIManager(window_size)
@@ -54,6 +54,10 @@ class GUI:
         self.label_font = pygame.font.SysFont(None, 22)
         self.detail_font = pygame.font.SysFont(None, 18)
         self.small_font = pygame.font.SysFont(None, 11)
+
+    @property
+    def window_size(self) -> tuple[int, int]:
+        return pygame.display.get_window_size()
 
     def handle_events(self) -> None:
         for event in pygame.event.get():
