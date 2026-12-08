@@ -134,6 +134,7 @@ class DroneActionTracker:
             return drone.get_action(action_index)
         return None
 
+
 class TurnTracker:
     def __init__(self, drone_list: list[Drone]) -> None:
         self._turn = 0

@@ -38,16 +38,25 @@ class Simulation:
 
     def make_drone_follow_path(self, drone: Drone, path: Path) -> int:
         tour = 0
-        sub_tour = 0
         for index in range(1, len(path.data)):
             curr_hub = self._position_tracker.position_of(drone)
             next_hub = path.get_hub(index)
             curr_conn = self._conn_list.by_hub(curr_hub, next_hub)
             if curr_conn is None:
                 raise RuntimeError("invalid hub pair at path")
+            is_restricted = next_hub.hub_type == HubType.RESTRICTED
             hub_cpt = self._sim_data.get_hub_cpt(next_hub.hub_id, tour)
             conn_cpt = self._sim_data.get_conn_cpt(curr_conn, tour)
-            while (hub_cpt <= 0 or conn_cpt <= 0) and tour < self._tour_count:
+            while tour < self._tour_count and (
+                hub_cpt <= 0
+                or conn_cpt <= 0
+                or (
+                    is_restricted
+                    and self._sim_data.get_hub_cpt(
+                        next_hub.hub_id, tour + 1
+                    ) <= 0
+                )
+            ):
                 drone.do(Waiting(curr_hub))
                 self._sim_data.decrement_hub_cpt(curr_hub.hub_id, tour)
                 tour += 1
@@ -57,10 +66,13 @@ class Simulation:
                 return -1
             self._sim_data.decrement_hub_cpt(next_hub.hub_id, tour)
             self._sim_data.decrement_conn_cpt(curr_conn, tour)
+            if is_restricted:
+                self._sim_data.decrement_hub_cpt(next_hub.hub_id, tour + 1)
             self._position_tracker.move(drone, next_hub)
             drone.do(Moving(curr_hub, next_hub, curr_conn))
-            if curr_hub.hub_type == HubType.RESTRICTED:
+            if is_restricted:
                 drone.do(Waiting(next_hub, True))
-                sub_tour += 1
-            tour += 1
-        return tour + sub_tour
+                tour += 2
+            else:
+                tour += 1
+        return tour

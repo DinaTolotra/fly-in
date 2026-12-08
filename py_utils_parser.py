@@ -5,6 +5,7 @@ import re
 from py_model import Hub, Connection, Drone
 from py_model import HubRole, HubType
 from py_model import HubList, ConnectionList
+import py_config
 
 
 class ParseError(Exception):
@@ -141,6 +142,13 @@ class Parser():
                 "first non-comment line must be drone count"
             )
         drone_count = int(match.group("nb"))
+        if drone_count > py_config.config.drone_count_max_included:
+            max_count = py_config.config.drone_count_max_included
+            raise ParseError(
+                self.file.absolute().name,
+                line_nb,
+                f"invalid drone count: at most {max_count} drone"
+            )
         return drone_count
 
     def get_connection(

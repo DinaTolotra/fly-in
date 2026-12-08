@@ -15,8 +15,9 @@ class Algo:
         shortest: list[tuple[list[int], float]] = []
         candidate: list[tuple[list[int], float]] = []
 
-        # Find the first shortest path
         dist, parent = Algo._dijkstra_algo(self._matrix, self._src)
+        if np.isinf(dist[self._dst]):
+            return []
         path = Algo._get_path_from_dijkstra(
             parent, self._src, self._dst
         )
@@ -81,8 +82,10 @@ class Algo:
 
         node = dst
         while node != src:
+            if parent[node] < 0:
+                return []
             path.append(int(node))
-            node = parent[node]
+            node = int(parent[node])
 
         path.append(src)
         path.reverse()

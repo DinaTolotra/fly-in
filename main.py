@@ -1,6 +1,6 @@
 from py_utils import Parser, ArgParser, Graph, ParseError
 from py_checker import MapChecker
-from py_model import Path, Waiting
+from py_model import Path
 from py_model import TurnTracker
 from py_model import Moving, Waiting
 from py_model import HubType, Drone
@@ -38,6 +38,8 @@ class Main:
             self._hub_list.end_hub.hub_id
         )
         self._path = self.get_top_k_path(2)
+        if not self._path:
+            raise ValueError("no path from start hub to end hub")
         self._simulator = Simulation(
             self._drone_list,
             self._hub_list,
@@ -119,3 +121,4 @@ if __name__ == "__main__":
     except Exception as err:
         print(err)
         print("Stopped")
+        raise SystemExit(1) from None

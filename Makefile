@@ -16,7 +16,10 @@ lint-strict:
 	@uv run flake8 $(PYTHON_FILES)
 
 clean:
-	@rm -rf __pycache__ .mypy_cache .pytest_cache .ruff_cache .coverage htmlcov build dist .venv
+	@rm -rf __pycache__ .mypy_cache .pytest_cache .ruff_cache .coverage htmlcov build dist
+
+fclean: clean
+	@rm -rf .venv
 
 re: clean install
 

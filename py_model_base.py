@@ -2,7 +2,7 @@ from pydantic import BaseModel, Field
 from typing import Annotated, Optional
 from enum import Enum
 from math import inf
-from abc import ABC
+from abc import ABC, abstractmethod
 
 
 class HubRole(Enum):
@@ -92,10 +92,12 @@ class Drone:
             super().__init__()
 
         @property
+        @abstractmethod
         def position(self) -> Hub:
             ...
 
         @property
+        @abstractmethod
         def target(self) -> Hub:
             ...
 
