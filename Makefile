@@ -1,16 +1,24 @@
 MAP ?= maps/easy/01_linear_path.txt
+PYTHON_FILES := $(wildcard *.py)
 
+.PHONY: install run lint lint-strict clean re
 
 install:
-	@echo "Installing python version 3.13..."
 	@uv python install 3.13
-	@echo "Installing dependencies..."
 	@uv -n sync
 
-cli:
-	@echo "Launching the program's CLI..."
-	@uv run python main.py $(MAP)
+lint:
+	@uv run mypy $(PYTHON_FILES)
+	@uv run flake8 $(PYTHON_FILES)
 
-gui:
-	@echo "Launching the program's CLI..."
-	@uv run python main.py --gui $(MAP)
+lint-strict:
+	@uv run mypy --strict $(PYTHON_FILES)
+	@uv run flake8 $(PYTHON_FILES)
+
+clean:
+	@rm -rf __pycache__ .mypy_cache .pytest_cache .ruff_cache .coverage htmlcov build dist .venv
+
+re: clean install
+
+run:
+	@uv run python main.py $(MAP)

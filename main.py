@@ -108,7 +108,6 @@ class Main:
 
 
 def main():
-    print("Hello from fly-in!")
     app = Main()
     app.simulate_all_drone()
     app.run()
