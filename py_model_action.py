@@ -26,15 +26,3 @@ class Waiting(Drone.Action):
 
     def __str__(self) -> str:
         return f"waiting at #{self._position.hub_id}"
-
-
-class Stopping(Drone.Action):
-    def __init__(self) -> None:
-        super().__init__()
-
-    @property
-    def target(self) -> Hub | None:
-        return None
-
-    def __str__(self) -> str:
-        return "stopping"

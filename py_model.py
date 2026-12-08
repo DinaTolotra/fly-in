@@ -4,14 +4,14 @@ from py_model_aggregation import HubList, ConnectionList
 from py_model_aggregation import Path
 from py_model_simulation import SimulationModel, DronePositionTracker
 from py_model_aggregation import DroneActionTracker
-from py_model_action import Moving, Waiting, Stopping
+from py_model_action import Moving, Waiting
 
 __all__ = [
     "Hub", "Connection", "Drone",
     "HubRole", "HubType",
     "HubList", "ConnectionList",
     "Path",
-    "Moving", "Waiting", "Stopping",
+    "Moving", "Waiting",
     "SimulationModel", "DronePositionTracker",
     "DroneActionTracker"
 ]

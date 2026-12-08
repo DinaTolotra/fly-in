@@ -1,7 +1,7 @@
 from py_utils import Parser, ArgParser, Graph
 from py_utils import ParseError
 from py_checker import MapChecker
-from py_model import Path
+from py_model import Path, Waiting
 from py_algo import Algo
 from py_algo import Simulation
 from py_logger import Logger
@@ -83,10 +83,11 @@ class Main:
             tour = self._simulator.make_drone_follow_path(
                 drone, next(path_it)
             )
-            print(f" + drone #{drone.id} took {tour} tour(s)")
-            print(" + action:", '; '.join(
-                [str(act) for act in drone._action_list]
-            ))
+            # print(f" + drone #{drone.id} took {tour} tour(s)")
+            # print(" + action:", '; '.join(
+            #     [str(act) for act in drone._action_list]
+            # ))
+            drone.do(Waiting(drone._action_list[drone.action_count - 1].target))
 
     def run(self) -> None:
         self.gui.run()

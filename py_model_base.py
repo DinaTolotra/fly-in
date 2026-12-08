@@ -124,6 +124,10 @@ class Drone:
         return len(self._action_list)
 
     def get_action(self, index: int) -> Action:
+        if index < 0:
+            index = 0
+        elif index > self.action_count:
+            index = self.action_count - 1
         return self._action_list[index]
 
     def do(self, action: Action) -> None:

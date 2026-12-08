@@ -26,21 +26,38 @@ class DroneView:
         color = self.DRONE_COLORS[self._drone.id % len(self.DRONE_COLORS)]
         self._image.fill(pygame.Color(0, 0, 0, 0))
         pygame.draw.circle(
-            self._image, (255, 255, 255), (c.DRONE_RADIUS, c.DRONE_RADIUS), c.DRONE_RADIUS
+            self._image,
+            (255, 255, 255),
+            (c.DRONE_RADIUS, c.DRONE_RADIUS),
+            c.DRONE_RADIUS
         )
         pygame.draw.circle(
-            self._image, c.BACKGROUND, (c.DRONE_RADIUS, c.DRONE_RADIUS), 6
+            self._image,
+            c.BACKGROUND,
+            (c.DRONE_RADIUS, c.DRONE_RADIUS),
+            6
         )
-        pygame.draw.circle(self._image, color, (c.DRONE_RADIUS, c.DRONE_RADIUS), 5)
+        pygame.draw.circle(
+            self._image,
+            color,
+            (c.DRONE_RADIUS, c.DRONE_RADIUS),
+            5
+        )
+        self._elapsed = 0.
+        self._prev_pos = (-1, -1)
 
-    @property
-    def next_action(self) -> Drone.Action | None:
-        self._action_index += 1 if self._action_index < len(self._drone._action_list) - 1 else 0
+    def next_action(self) -> Drone.Action:
+        if self._action_index < self._drone.action_count - 1:
+            self._action_index += 1
         return self._drone.get_action(self._action_index)
 
     @property
-    def current_action(self) -> Drone.Action | None:
+    def current_action(self) -> Drone.Action:
         return self._drone.get_action(self._action_index)
+
+    @property
+    def previous_action(self) -> Drone.Action:
+        return self._drone.get_action(self._action_index - 1)
 
     @property
     def image(self) -> pygame.Surface:
@@ -49,17 +66,32 @@ class DroneView:
     def reset(self) -> None:
         self._action_index = 0
 
-    def update(self, time_delta: float, hub_pos: dict[int, tuple[int, int]]) -> tuple[int, int]:
-        if self.current_action and self.current_action.target:
-            drone_id = self._drone.id
-            hub_id = self.current_action.target.hub_id
-            pos = self.get_pos_in_hub(drone_id, hub_id, hub_pos[hub_id])
-            self.next_action
-            return pos
-        return (0, 0)
+    def update(
+            self,
+            time_delta: float,
+            hub_pos: dict[int, tuple[int, int]]
+            ) -> tuple[int, int]:
+        self._elapsed += time_delta
+        drone_id = self._drone.id
+        prev_hub_id = self.previous_action.target.hub_id
+        next_hub_id = self.current_action.target.hub_id
+        prev_pos = self.get_pos_in_hub(drone_id, hub_pos[prev_hub_id])
+        next_pos = self.get_pos_in_hub(drone_id, hub_pos[next_hub_id])
+        ratio = self._elapsed / .25
+        if ratio >= 1.:
+            self._elapsed = 0.
+            print(self.current_action)
+            self.next_action()
+            self._prev_pos = next_pos
+        else:
+            self._prev_pos = (
+                round((next_pos[0] - prev_pos[0]) * ratio + prev_pos[0]),
+                round((next_pos[1] - prev_pos[1]) * ratio + prev_pos[1])
+            )
+        return self._prev_pos
 
     @staticmethod
-    def get_pos_in_hub(drone_id: int, hub_id: int, hub_pos: tuple[int, int]) -> tuple[int, int]:
+    def get_pos_in_hub(drone_id: int, hub_pos: tuple[int, int]) -> tuple[int, int]:
         hub_pos = (hub_pos[0] - c.DRONE_RADIUS, hub_pos[1] - c.DRONE_RADIUS)
         pos_coeff = DroneView.DRONE_POSITION[drone_id % len(DroneView.DRONE_POSITION)]
-        return (pos_coeff[0] * 7 + hub_pos[0], pos_coeff[1] * 7 + hub_pos[1])
+        return (pos_coeff[0] * c.DRONE_RADIUS / 2 + hub_pos[0], pos_coeff[1] * c.DRONE_RADIUS / 2 + hub_pos[1])

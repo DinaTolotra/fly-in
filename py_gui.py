@@ -30,6 +30,7 @@ class GUI:
         self._conn_list = conn_list
 
         self.running = True
+        self._animating = False
         self._window_size = window_size
         self.screen = pygame.display.set_mode(
             window_size, pygame.RESIZABLE
@@ -54,6 +55,8 @@ class GUI:
                 if event.key == pygame.K_r:
                     for drone in self._drone_view:
                         drone.reset()
+                elif event.key == pygame.K_SPACE:
+                    self._animating = not self._animating
 
             self.ui_manager.process_events(event)
 
@@ -181,13 +184,16 @@ class GUI:
 
     def run(self) -> None:
         while self.running:
-            time_delta = self.clock.tick(1) / 1000.0
+            time_delta = self.clock.tick(60) / 1000.0
 
             self.handle_events()
             self.ui_manager.update(time_delta)
 
             self.screen.fill(c.BACKGROUND)
-            self._draw_graph(time_delta)
+            if self._animating:
+                self._draw_graph(time_delta)
+            else:
+                self._draw_graph(0)
             self.ui_manager.draw_ui(self.screen)
             pygame.display.update()
 
