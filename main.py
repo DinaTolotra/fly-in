@@ -15,6 +15,7 @@ class Main:
         self.logger = Logger()
         arg_parser = ArgParser()
         self.map_path = arg_parser.path
+        self.is_gui = arg_parser.gui
         parser = Parser(self.map_path)
         try:
             (
@@ -44,12 +45,13 @@ class Main:
             self._conn_list,
             self._path
         )
-        self.gui = GUI(
-            self._drone_list,
-            self._hub_list,
-            self._conn_list,
-            map_name=self.map_path.name,
-        )
+        if self.is_gui:
+            self.gui = GUI(
+                self._drone_list,
+                self._hub_list,
+                self._conn_list,
+                map_name=self.map_path.name,
+            )
 
     def check_data(self) -> bool:
         try:
@@ -99,7 +101,8 @@ class Main:
                 drone.do(Waiting(last_hub))
 
     def run(self) -> None:
-        self.gui.run()
+        if self.is_gui:
+            self.gui.run()
 
     def get_top_k_path(self, k: int) -> list[Path]:
         shortest_path = self._algo.yen_algo(k)
