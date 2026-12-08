@@ -21,6 +21,7 @@ class GUI:
         conn_list: ConnectionList,
         window_size: tuple[int, int] = (1920, 1080),
         title: str = "Fly-In",
+        map_name: str = "Map",
     ) -> None:
         pygame.init()
         pygame.display.set_caption(title)
@@ -28,6 +29,9 @@ class GUI:
         self._drone_list = drone_list
         self._hub_list = hub_list
         self._conn_list = conn_list
+        self._map_name = map_name
+        self._elapsed = 0.
+        self._turn = 0
 
         self.running = True
         self._animating = False
@@ -42,10 +46,121 @@ class GUI:
         self.label_font = pygame.font.SysFont(None, 22)
         self.detail_font = pygame.font.SysFont(None, 18)
         self.small_font = pygame.font.SysFont(None, 11)
+        self._create_sidebar()
+
+    def _create_sidebar(self) -> None:
+        panel_width = 300
+        self._sidebar = pygame_gui.elements.UIPanel(
+            relative_rect=pygame.Rect(
+                -1920, 0, panel_width, 420
+            ),
+            manager=self.ui_manager,
+            anchors={
+                "left": "right",
+                "right": "right",
+                "top": "top",
+                "bottom": "bottom",
+            },
+        )
+        self._sidebar_title = pygame_gui.elements.UILabel(
+            relative_rect=pygame.Rect(16, 16, 268, 32),
+            text="FLY-IN",
+            manager=self.ui_manager,
+            container=self._sidebar,
+        )
+        self._map_label = pygame_gui.elements.UILabel(
+            relative_rect=pygame.Rect(16, 52, 268, 44),
+            text=self._map_name,
+            manager=self.ui_manager,
+            container=self._sidebar,
+        )
+        self._play_button = pygame_gui.elements.UIButton(
+            relative_rect=pygame.Rect(16, 124, 268, 36),
+            text="Play",
+            manager=self.ui_manager,
+            container=self._sidebar,
+        )
+        self._reset_button = pygame_gui.elements.UIButton(
+            relative_rect=pygame.Rect(16, 168, 268, 36),
+            text="Reset",
+            manager=self.ui_manager,
+            container=self._sidebar,
+        )
+        self._back_button = pygame_gui.elements.UIButton(
+            relative_rect=pygame.Rect(16, 212, 120, 36),
+            text="Previous",
+            manager=self.ui_manager,
+            container=self._sidebar,
+        )
+        self._turn_label = pygame_gui.elements.UILabel(
+            relative_rect=pygame.Rect(144, 212, 20, 36),
+            text=f"{self._turn}",
+            manager=self.ui_manager,
+            container=self._sidebar,
+        )
+        self._forward_button = pygame_gui.elements.UIButton(
+            relative_rect=pygame.Rect(164, 212, 120, 36),
+            text="Next",
+            manager=self.ui_manager,
+            container=self._sidebar,
+        )
+        self._playback_label = pygame_gui.elements.UILabel(
+            relative_rect=pygame.Rect(16, 260, 268, 28),
+            text="Paused",
+            manager=self.ui_manager,
+            container=self._sidebar,
+        )
+        pygame_gui.elements.UILabel(
+            relative_rect=pygame.Rect(16, 308, 268, 28),
+            text="KEYBOARD SHORTCUTS",
+            manager=self.ui_manager,
+            container=self._sidebar,
+        )
+        pygame_gui.elements.UILabel(
+            relative_rect=pygame.Rect(16, 340, 268, 28),
+            text="SPACE  Play / pause",
+            manager=self.ui_manager,
+            container=self._sidebar,
+        )
+        pygame_gui.elements.UILabel(
+            relative_rect=pygame.Rect(16, 370, 268, 28),
+            text="R  Reset    LEFT / RIGHT  Step",
+            manager=self.ui_manager,
+            container=self._sidebar,
+        )
 
     @property
     def window_size(self) -> tuple[int, int]:
         return pygame.display.get_window_size()
+
+    def _set_animating(self, animating: bool) -> None:
+        self._animating = animating
+        self._play_button.set_text("Pause" if animating else "Play")
+        self._playback_label.set_text(
+            "Playing" if animating else "Paused"
+        )
+
+    def _increment_turn(self) -> None:
+        self._turn += 1
+        self._turn_label.set_text(f"{self._turn}")
+
+    def _decrement_turn(self) -> None:
+        if self._turn > 0:
+            self._turn -= 1
+        self._turn_label.set_text(f"{self._turn}")
+
+    def _reset_drones(self) -> None:
+        self._set_animating(False)
+        for drone in self._drone_view:
+            drone.reset()
+
+    def _step_drones(self, forward: bool) -> None:
+        self._set_animating(False)
+        for drone in self._drone_view:
+            if forward:
+                drone.increment_action()
+            else:
+                drone.decrement_action()
 
     def handle_events(self) -> None:
         for event in pygame.event.get():
@@ -53,30 +168,43 @@ class GUI:
                 self.running = False
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r:
-                    for drone in self._drone_view:
-                        drone.reset()
+                    self._reset_drones()
                 elif event.key == pygame.K_SPACE:
-                    self._animating = not self._animating
+                    self._set_animating(not self._animating)
                 elif event.key == pygame.K_LEFT:
-                    self._animating = False
-                    for drone in self._drone_view:
-                        drone.decrement_action()
+                    self._step_drones(False)
+                    self._decrement_turn()
                 elif event.key == pygame.K_RIGHT:
-                    self._animating = False
-                    for drone in self._drone_view:
-                        drone.increment_action()
+                    self._step_drones(True)
+                    self._increment_turn()
+            elif event.type == pygame.VIDEORESIZE:
+                width = max(event.w, 800)
+                height = max(event.h, 600)
+                self.screen = pygame.display.set_mode(
+                    (width, height),
+                    pygame.RESIZABLE
+                )
 
             self.ui_manager.process_events(event)
+            if event.type == pygame_gui.UI_BUTTON_PRESSED:
+                if event.ui_element == self._play_button:
+                    self._set_animating(not self._animating)
+                elif event.ui_element == self._reset_button:
+                    self._reset_drones()
+                elif event.ui_element == self._back_button:
+                    self._step_drones(False)
+                elif event.ui_element == self._forward_button:
+                    self._step_drones(True)
 
     def _screen_positions(self) -> dict[int, tuple[int, int]]:
         hubs = self._hub_list.data
         if not hubs:
             return {}
 
-        left = 70
-        top = min(50, self.window_size[1] - 100)
-        width = max(1, self.window_size[0] - 140)
-        height = max(1, self.window_size[1] - top - 50)
+        left = 380
+        top = min(50, self.window_size[1] - 60)
+        width = max(1, self.window_size[0] - 480)
+        height = max(1, self.window_size[1] - top - 40)
         min_x = min(hub.position[0] for hub in hubs)
         max_x = max(hub.position[0] for hub in hubs)
         min_y = min(hub.position[1] for hub in hubs)
@@ -112,9 +240,14 @@ class GUI:
         self, positions: dict[int, tuple[int, int]],
         time_delta: float
     ) -> None:
+        self._elapsed += time_delta
+        ratio = self._elapsed / c.TURN_DURATION
         for drone in self._drone_view:
-            pos = drone.update(time_delta, positions, not self._animating)
+            pos = drone.update(ratio, positions, not self._animating)
             self.screen.blit(drone.image, pos)
+        if ratio >= 1.:
+            self._elapsed = 0.
+            self._increment_turn()
 
     def _draw_graph(self, time_delta: float) -> None:
         positions = self._screen_positions()

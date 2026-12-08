@@ -11,7 +11,7 @@ class Algo:
         self._src = src
         self._dst = dst
 
-    def _yen_algo(self, k: int) -> list[tuple[list[int], float]]:
+    def yen_algo(self, k: int) -> list[tuple[list[int], float]]:
         shortest: list[tuple[list[int], float]] = []
         candidate: list[tuple[list[int], float]] = []
 

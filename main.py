@@ -47,7 +47,8 @@ class Main:
         self.gui = GUI(
             self._drone_list,
             self._hub_list,
-            self._conn_list
+            self._conn_list,
+            map_name=self.map_path.name,
         )
 
     def check_data(self) -> bool:
@@ -94,8 +95,6 @@ class Main:
         )
         for drone in self._drone_list:
             last_hub = drone.get_action(drone.action_count - 1).target
-            if last_hub is None:
-                raise RuntimeError("action target is null")
             for _ in range(drone.action_count, last_drone.action_count + 1):
                 drone.do(Waiting(last_hub))
 
@@ -103,7 +102,7 @@ class Main:
         self.gui.run()
 
     def get_top_k_path(self, k: int) -> list[Path]:
-        shortest_path = self._algo._yen_algo(k)
+        shortest_path = self._algo.yen_algo(k)
         path: list[Path] = []
         for p, d in shortest_path:
             path.append(Path(p, int(d), self._hub_list, self._conn_list))
