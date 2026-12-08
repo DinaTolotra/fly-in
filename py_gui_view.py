@@ -1,4 +1,3 @@
-from math import pi, cos, sin
 import pygame
 
 from py_model import Drone
@@ -97,10 +96,14 @@ class DroneView:
         return self._prev_pos
 
     @staticmethod
-    def get_pos_in_hub(drone_id: int, hub_pos: tuple[int, int]) -> tuple[int, int]:
+    def get_pos_in_hub(
+            drone_id: int,
+            hub_pos: tuple[int, int]
+            ) -> tuple[int, int]:
         hub_pos = (hub_pos[0] - c.DRONE_RADIUS, hub_pos[1] - c.DRONE_RADIUS)
-        pos_coeff = DroneView.DRONE_POSITION[drone_id % len(DroneView.DRONE_POSITION)]
+        position_index = drone_id % len(DroneView.DRONE_POSITION)
+        pos_coeff = DroneView.DRONE_POSITION[position_index]
         return (
-            pos_coeff[0] * c.DRONE_RADIUS / 2 + hub_pos[0]
-            , pos_coeff[1] * c.DRONE_RADIUS / 2 + hub_pos[1]
+            pos_coeff[0] * c.DRONE_RADIUS // 4 + hub_pos[0],
+            pos_coeff[1] * c.DRONE_RADIUS // 4 + hub_pos[1]
         )
