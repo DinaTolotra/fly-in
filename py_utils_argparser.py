@@ -17,6 +17,11 @@ class ArgParser:
             default=py_config.config.map_path_str,
             help="map file to inspect (default: %(default)s)",
         )
+        self.parser.add_argument(
+            "--gui",
+            action="store_true",
+            help="show the simulation in a Tkinter window",
+        )
         self.arg = self.parser.parse_args()
 
     @property
@@ -25,3 +30,7 @@ class ArgParser:
             return self.arg.map_file
         except Exception:
             raise RuntimeError("path not found in arg")
+
+    @property
+    def gui_mode(self) -> bool:
+        return self.arg.gui

@@ -1,7 +1,7 @@
 MAP ?= maps/easy/01_linear_path.txt
 PYTHON_FILES := $(wildcard *.py)
 
-.PHONY: install run lint lint-strict clean re
+.PHONY: install run gui lint lint-strict clean re
 
 install:
 	@uv python install 3.13
@@ -25,3 +25,6 @@ re: clean install
 
 run:
 	@uv run python main.py $(MAP)
+
+gui:
+	@uv run python main.py --gui $(MAP)

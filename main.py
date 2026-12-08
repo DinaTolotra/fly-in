@@ -15,6 +15,7 @@ class Main:
         self.logger = Logger()
         arg_parser = ArgParser()
         self.map_path = arg_parser.path
+        self.gui_mode = arg_parser.gui_mode
         parser = Parser(self.map_path)
         try:
             (
@@ -91,6 +92,16 @@ class Main:
                 print(f"D{drone.id}-{action.target.hub_name}", end=" ")
 
     def run(self) -> None:
+        if self.gui_mode:
+            from py_gui import TkinterGUI
+
+            TkinterGUI(
+                self._drone_list,
+                self._hub_list,
+                self._conn_list,
+            ).run()
+            return
+
         turn_tracker = TurnTracker(self._drone_list)
 
         for turn in range(turn_tracker.max_turn):
