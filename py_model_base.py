@@ -103,6 +103,10 @@ class Drone:
         def __init__(self) -> None:
             super().__init__()
 
+        @property
+        def target(self) -> Hub | None:
+            return None
+
         def __str__(self) -> str:
             return "action"
 
@@ -114,6 +118,10 @@ class Drone:
     @property
     def id(self) -> int:
         return self._id
+
+    @property
+    def action_count(self) -> int:
+        return len(self._action_list)
 
     def get_action(self, index: int) -> Action:
         return self._action_list[index]

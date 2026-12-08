@@ -1,4 +1,4 @@
-from py_model_base import Hub, Connection
+from py_model_base import Hub, Connection, Drone
 
 
 class HubList:
@@ -111,3 +111,27 @@ class Path:
             f"[P{int(self._path[i + 1].hub_type.priority)}]-->"
             for i in range(len(self._path) - 1)
         ]) + f" #{self._hub_list.end_hub.hub_id}"
+
+
+class DroneActionTracker:
+    def __init__(self, drone_list: list[Drone]) -> None:
+        self._action_index = {
+            drone: 0 for drone in drone_list
+        }
+
+    def reset(self) -> None:
+        for drone in self._action_index:
+            self._action_index[drone] = -1
+
+    def next_action(self, drone: Drone) -> Drone.Action | None:
+        action_index = self._action_index[drone] + 1
+        if action_index < drone.action_count:
+            self._action_index[drone] = action_index
+            return drone.get_action(action_index)
+        return None
+
+    def current_action(self, drone: Drone) -> Drone.Action | None:
+        action_index = self._action_index[drone]
+        if 0 <= action_index < drone.action_count:
+            return drone.get_action(action_index)
+        return None
