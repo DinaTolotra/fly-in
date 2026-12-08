@@ -37,7 +37,7 @@ class Main:
             self._hub_list.start_hub.hub_id,
             self._hub_list.end_hub.hub_id
         )
-        self._path = self.get_top_k_path(5)
+        self._path = self.get_top_k_path(2)
         self._simulator = Simulation(
             self._drone_list,
             self._hub_list,
@@ -83,7 +83,7 @@ class Main:
             tour = self._simulator.make_drone_follow_path(
                 drone, next(path_it)
             )
-            # print(f" + drone #{drone.id} took {tour} tour(s)")
+            print(f" + drone #{drone.id} took {tour} tour(s)")
             # print(" + action:", '; '.join(
             #     [str(act) for act in drone._action_list]
             # ))

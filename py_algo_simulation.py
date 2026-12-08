@@ -1,4 +1,5 @@
 from py_model import Drone
+from py_model import HubType
 from py_model import SimulationModel, DronePositionTracker
 from py_model import HubList, ConnectionList
 from py_model import Moving, Waiting
@@ -37,6 +38,7 @@ class Simulation:
 
     def make_drone_follow_path(self, drone: Drone, path: Path) -> int:
         tour = 0
+        sub_tour = 0
         for index in range(1, len(path.data)):
             curr_hub = self._position_tracker.position_of(drone)
             next_hub = path.get_hub(index)
@@ -56,6 +58,9 @@ class Simulation:
             self._sim_data.decrement_hub_cpt(next_hub.hub_id, tour)
             self._sim_data.decrement_conn_cpt(curr_conn, tour)
             self._position_tracker.move(drone, next_hub)
+            if curr_hub.hub_type == HubType.RESTRICTED:
+                drone.do(Waiting(curr_hub))
+                sub_tour += 1
             drone.do(Moving(curr_hub, next_hub))
             tour += 1
-        return tour
+        return tour + sub_tour
