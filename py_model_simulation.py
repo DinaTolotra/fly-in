@@ -9,9 +9,14 @@ class DronePositionTracker:
     def __init__(
         self, drone_list: list[Drone], initial_hub: Hub
     ) -> None:
+        self._initial_hub = initial_hub
         self._positions = {
-            drone: initial_hub for drone in drone_list
+            drone: self._initial_hub for drone in drone_list
         }
+
+    def reset(self) -> None:
+        for drone in self._positions:
+            self._positions[drone] = self._initial_hub
 
     def position_of(self, drone: Drone) -> Hub:
         return self._positions[drone]

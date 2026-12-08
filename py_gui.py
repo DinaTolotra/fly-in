@@ -31,7 +31,6 @@ class GUI:
         drone_list: list[Drone],
         hub_list: HubList,
         conn_list: ConnectionList,
-        position_tracker: DronePositionTracker,
         window_size: tuple[int, int] = (1920, 1080),
         title: str = "Fly-In",
     ) -> None:
@@ -41,7 +40,9 @@ class GUI:
         self._drone_list = drone_list
         self._hub_list = hub_list
         self._conn_list = conn_list
-        self._position_tracker = position_tracker
+        self._position_tracker = DronePositionTracker(
+            self._drone_list, self._hub_list.start_hub
+        )
 
         self.running = True
         self._window_size = window_size
