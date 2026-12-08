@@ -87,7 +87,16 @@ class Main:
             # print(" + action:", '; '.join(
             #     [str(act) for act in drone._action_list]
             # ))
-            drone.do(Waiting(drone._action_list[drone.action_count - 1].target))
+        latest_drone = max(
+            self._drone_list,
+            key=lambda drone: drone.action_count
+        )
+        for drone in self._drone_list:
+            last_hub = drone.get_action(drone.action_count - 1).target
+            if last_hub is None:
+                raise RuntimeError("action target is null")
+            for _ in range(drone.action_count, latest_drone.action_count + 1):
+                drone.do(Waiting(last_hub))
 
     def run(self) -> None:
         self.gui.run()

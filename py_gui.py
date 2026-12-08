@@ -57,6 +57,14 @@ class GUI:
                         drone.reset()
                 elif event.key == pygame.K_SPACE:
                     self._animating = not self._animating
+                elif event.key == pygame.K_LEFT:
+                    self._animating = False
+                    for drone in self._drone_view:
+                        drone.decrement_action()
+                elif event.key == pygame.K_RIGHT:
+                    self._animating = False
+                    for drone in self._drone_view:
+                        drone.increment_action()
 
             self.ui_manager.process_events(event)
 
@@ -105,7 +113,7 @@ class GUI:
         time_delta: float
     ) -> None:
         for drone in self._drone_view:
-            pos = drone.update(time_delta, positions)
+            pos = drone.update(time_delta, positions, not self._animating)
             self.screen.blit(drone.image, pos)
 
     def _draw_graph(self, time_delta: float) -> None:
