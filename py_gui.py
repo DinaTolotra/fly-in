@@ -58,7 +58,7 @@ class GUI:
     def _set_animating(self, animating: bool) -> None:
         self._animating = animating
         self.hud.play_btn_text = "Pause" if animating else "Play"
-        self.hud.playback_label = "Playing" if animating else "Paused"
+        self.hud.playback_label_text = "Playing" if animating else "Paused"
 
     def _increment_turn(self) -> None:
         self._turn += 1
@@ -101,7 +101,15 @@ class GUI:
                 )
 
             self.ui_manager.process_events(event)
-            ... # hui event handler
+            if event.type == pygame_gui.UI_BUTTON_PRESSED:
+                if event.ui_element == self.hud.play_button:
+                    self._set_animating(not self._animating)
+                elif event.ui_element == self.hud.reset_button:
+                    self._reset_drones()
+                elif event.ui_element == self.hud.back_button:
+                    self._step_drones(False)
+                elif event.ui_element == self.hud.forward_button:
+                    self._step_drones(True)
 
     def _draw_graph(self, time_delta: float) -> None:
         self._elapsed += time_delta

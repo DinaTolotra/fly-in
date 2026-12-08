@@ -16,7 +16,7 @@ class HUD:
     @turn.setter
     def turn(self, value: int) -> None:
         self._turn = value
-        self._turn_label.set_text(f"{self._turn}")
+        self.turn_label.set_text(f"{self._turn}")
 
     @property
     def map_name(self) -> str:
@@ -28,35 +28,27 @@ class HUD:
 
     @property
     def play_btn_text(self) -> str:
-        return self._play_button.text
+        return self.play_button.text
 
     @play_btn_text.setter
     def play_btn_text(self, value: str) -> None:
-        self._play_button.set_text(value)
+        self.play_button.set_text(value)
 
 
     @property
-    def playback_label(self) -> str:
-        return self._playback_label.text
+    def playback_label_text(self) -> str:
+        return self.playback_label.text
 
-    @playback_label.setter
-    def playback_label(self, value: str) -> None:
-        self._playback_label.set_text(value)
+    @playback_label_text.setter
+    def playback_label_text(self, value: str) -> None:
+        self.playback_label.set_text(value)
 
-    # def handle_event(self, event: pygame.Event) -> None:
-    #     if event.type == pygame_gui.UI_BUTTON_PRESSED:
-    #         if event.ui_element == self._play_button:
-    #             self._set_animating(not self._animating)
-    #         elif event.ui_element == self._reset_button:
-    #             self._reset_drones()
-    #         elif event.ui_element == self._back_button:
-    #             self._step_drones(False)
-    #         elif event.ui_element == self._forward_button:
-    #             self._step_drones(True)
+    def handle_event(self, event: pygame.Event) -> None:
+        ...
 
     def _create_sidebar(self) -> None:
         panel_width = 300
-        self._sidebar = pygame_gui.elements.UIPanel(
+        self.sidebar = pygame_gui.elements.UIPanel(
             relative_rect=pygame.Rect(
                 -1920, 0, panel_width, 420
             ),
@@ -68,70 +60,70 @@ class HUD:
                 "bottom": "bottom",
             },
         )
-        self._sidebar_title = pygame_gui.elements.UILabel(
+        self.sidebar_title = pygame_gui.elements.UILabel(
             relative_rect=pygame.Rect(16, 16, 268, 32),
             text="FLY-IN",
             manager=self.ui_manager,
-            container=self._sidebar,
+            container=self.sidebar,
         )
-        self._map_label = pygame_gui.elements.UILabel(
+        self.map_label = pygame_gui.elements.UILabel(
             relative_rect=pygame.Rect(16, 52, 268, 44),
             text=self.map_name,
             manager=self.ui_manager,
-            container=self._sidebar,
+            container=self.sidebar,
         )
-        self._play_button = pygame_gui.elements.UIButton(
+        self.play_button = pygame_gui.elements.UIButton(
             relative_rect=pygame.Rect(16, 124, 268, 36),
             text="Play",
             manager=self.ui_manager,
-            container=self._sidebar,
+            container=self.sidebar,
         )
-        self._reset_button = pygame_gui.elements.UIButton(
+        self.reset_button = pygame_gui.elements.UIButton(
             relative_rect=pygame.Rect(16, 168, 268, 36),
             text="Reset",
             manager=self.ui_manager,
-            container=self._sidebar,
+            container=self.sidebar,
         )
-        self._back_button = pygame_gui.elements.UIButton(
+        self.back_button = pygame_gui.elements.UIButton(
             relative_rect=pygame.Rect(16, 212, 120, 36),
             text="Previous",
             manager=self.ui_manager,
-            container=self._sidebar,
+            container=self.sidebar,
         )
-        self._turn_label = pygame_gui.elements.UILabel(
+        self.turn_label = pygame_gui.elements.UILabel(
             relative_rect=pygame.Rect(144, 212, 20, 36),
             text=f"{self.turn}",
             manager=self.ui_manager,
-            container=self._sidebar,
+            container=self.sidebar,
         )
-        self._forward_button = pygame_gui.elements.UIButton(
+        self.forward_button = pygame_gui.elements.UIButton(
             relative_rect=pygame.Rect(164, 212, 120, 36),
             text="Next",
             manager=self.ui_manager,
-            container=self._sidebar,
+            container=self.sidebar,
         )
-        self._playback_label = pygame_gui.elements.UILabel(
+        self.playback_label = pygame_gui.elements.UILabel(
             relative_rect=pygame.Rect(16, 260, 268, 28),
             text="Paused",
             manager=self.ui_manager,
-            container=self._sidebar,
+            container=self.sidebar,
         )
         pygame_gui.elements.UILabel(
             relative_rect=pygame.Rect(16, 308, 268, 28),
             text="KEYBOARD SHORTCUTS",
             manager=self.ui_manager,
-            container=self._sidebar,
+            container=self.sidebar,
         )
         pygame_gui.elements.UILabel(
             relative_rect=pygame.Rect(16, 340, 268, 28),
             text="SPACE  Play / pause",
             manager=self.ui_manager,
-            container=self._sidebar,
+            container=self.sidebar,
         )
         pygame_gui.elements.UILabel(
             relative_rect=pygame.Rect(16, 370, 268, 28),
             text="R  Reset    LEFT / RIGHT  Step",
             manager=self.ui_manager,
-            container=self._sidebar,
+            container=self.sidebar,
         )
 
