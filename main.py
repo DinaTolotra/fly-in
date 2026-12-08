@@ -77,8 +77,8 @@ class Main:
                     yield p1
 
     def simulate_all_drone(self) -> None:
-        print("\nDrone simulation")
         path_it = self.get_path()
+
         for drone in self._drone_list:
             tour = self._simulator.make_drone_follow_path(
                 drone, next(path_it)
@@ -87,7 +87,8 @@ class Main:
             # print(" + action:", '; '.join(
             #     [str(act) for act in drone._action_list]
             # ))
-        latest_drone = max(
+
+        last_drone = max(
             self._drone_list,
             key=lambda drone: drone.action_count
         )
@@ -95,7 +96,7 @@ class Main:
             last_hub = drone.get_action(drone.action_count - 1).target
             if last_hub is None:
                 raise RuntimeError("action target is null")
-            for _ in range(drone.action_count, latest_drone.action_count + 1):
+            for _ in range(drone.action_count, last_drone.action_count + 1):
                 drone.do(Waiting(last_hub))
 
     def run(self) -> None:

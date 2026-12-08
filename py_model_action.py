@@ -8,7 +8,11 @@ class Moving(Drone.Action):
         self._dst = dst
 
     @property
-    def target(self) -> Hub | None:
+    def position(self) -> Hub:
+        return self._src
+
+    @property
+    def target(self) -> Hub:
         return self._dst
 
     def __str__(self) -> str:
@@ -21,7 +25,11 @@ class Waiting(Drone.Action):
         self._position = at
 
     @property
-    def target(self) -> Hub | None:
+    def position(self) -> Hub:
+        return self._position
+
+    @property
+    def target(self) -> Hub:
         return self._position
 
     def __str__(self) -> str:

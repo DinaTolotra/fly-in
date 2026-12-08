@@ -79,15 +79,14 @@ class DroneView:
             ) -> tuple[int, int]:
         self._elapsed += time_delta
         drone_id = self._drone.id
-        prev_hub_id = self.previous_action.target.hub_id
-        next_hub_id = self.current_action.target.hub_id
+        prev_hub_id = self.previous_action.position.hub_id
+        next_hub_id = self.current_action.position.hub_id
         prev_pos = self.get_pos_in_hub(drone_id, hub_pos[prev_hub_id])
         next_pos = self.get_pos_in_hub(drone_id, hub_pos[next_hub_id])
         ratio = self._elapsed / .25
         if no_progress:
             ratio = 0
         if ratio >= 1.:
-            print(self.current_action)
             self.increment_action()
             self._prev_pos = next_pos
         else:

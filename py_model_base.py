@@ -104,8 +104,12 @@ class Drone:
             super().__init__()
 
         @property
-        def target(self) -> Hub | None:
-            return None
+        def position(self) -> Hub:
+            ...
+
+        @property
+        def target(self) -> Hub:
+            ...
 
         def __str__(self) -> str:
             return "action"
