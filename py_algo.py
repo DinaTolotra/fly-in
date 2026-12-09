@@ -1,5 +1,5 @@
 from py_algo_simulation import Simulation
-from py_algo_mat import Algo
+from py_algo_pathfinding import Algo
 
 
 __all__ = [

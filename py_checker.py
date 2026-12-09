@@ -66,7 +66,7 @@ class PathChecker:
             new_connected: set[Hub] = set()
             for conn in conn_list.data:
                 if conn.first.hub_type == HubType.BLOCKED:
-                    continue 
+                    continue
                 if conn.second.hub_type == HubType.BLOCKED:
                     continue
                 if conn.first in connected:

@@ -1,5 +1,4 @@
 MAP ?= maps/easy/01_linear_path.txt
-PYTHON_FILES := $(wildcard *.py)
 
 .PHONY: install run gui lint lint-strict clean re
 
@@ -8,12 +7,11 @@ install:
 	@uv -n sync
 
 lint:
-	@uv run mypy $(PYTHON_FILES)
-	@uv run flake8 $(PYTHON_FILES)
+	@uv run mypy --exclude=.venv .
+	@uv run flake8 --exclude=.venv .
 
-lint-strict:
-	@uv run mypy --strict $(PYTHON_FILES)
-	@uv run flake8 $(PYTHON_FILES)
+lint-strict: lint
+	@uv run mypy --strict --exclude=.venv .
 
 clean:
 	@rm -rf __pycache__ .mypy_cache

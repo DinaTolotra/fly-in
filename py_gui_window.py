@@ -107,7 +107,10 @@ class TkinterGUI:
         if self._current_turn >= self._turn_positions.max_turn:
             self._set_turn(0)
         self._play_button.configure(text="Pause")
-        self._play_job = self._root.after(round(self._playback_delay * self._speed_coef), self._advance_playback)
+        self._play_job = self._root.after(
+            round(self._playback_delay * self._speed_coef),
+            self._advance_playback
+        )
 
     def _advance_playback(self) -> None:
         self._play_job = None
@@ -116,7 +119,10 @@ class TkinterGUI:
             return
         self._set_turn(self._current_turn + 1)
         if self._current_turn < self._turn_positions.max_turn:
-            self._play_job = self._root.after(round(self._playback_delay * self._speed_coef), self._advance_playback)
+            self._play_job = self._root.after(
+                round(self._playback_delay * self._speed_coef),
+                self._advance_playback
+            )
         else:
             self._stop_playback()
 
