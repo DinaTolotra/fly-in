@@ -24,12 +24,15 @@ class TkinterGUI:
         )
         self._current_turn = 0
         self._play_job: str | None = None
+        self._playback_delay = 700
+        self._speed_coef = 1.
 
         self._root = tk.Tk()
         self._root.title("Fly-In Drone Simulation")
         self._root.geometry("1000x720")
 
         self._turn_text = tk.StringVar()
+        self._speed_text = tk.StringVar(value=f"x{1 / self._speed_coef}")
         tk.Label(
             self._root,
             textvariable=self._turn_text,
@@ -59,11 +62,29 @@ class TkinterGUI:
         tk.Button(
             controls, text="Reset", command=self.reset
         ).pack(side=tk.LEFT, padx=4)
+        self._speed_up_button = tk.Button(
+            controls, text="Speed up", command=self.speed_up
+        )
+        self._speed_up_button.pack(side=tk.LEFT, padx=(32, 4))
+        self._speed_label = tk.Label(controls, textvariable=self._speed_text)
+        self._speed_label.pack(side=tk.LEFT, padx=4)
+        self._speed_down_button = tk.Button(
+            controls, text="Speed down", command=self.speed_down
+        )
+        self._speed_down_button.pack(side=tk.LEFT, padx=4)
 
         self._refresh()
 
     def run(self) -> None:
         self._root.mainloop()
+
+    def speed_up(self) -> None:
+        self._speed_coef /= 2
+        self._speed_text.set(f"x{1 / self._speed_coef}")
+
+    def speed_down(self) -> None:
+        self._speed_coef *= 2
+        self._speed_text.set(f"x{1 / self._speed_coef}")
 
     def previous_turn(self) -> None:
         self._set_turn(max(0, self._current_turn - 1))
@@ -76,6 +97,8 @@ class TkinterGUI:
     def reset(self) -> None:
         self._stop_playback()
         self._set_turn(0)
+        self._speed_coef = 1
+        self._speed_text.set(f"x{1 / self._speed_coef}")
 
     def toggle_play(self) -> None:
         if self._play_job is not None:
@@ -84,7 +107,7 @@ class TkinterGUI:
         if self._current_turn >= self._turn_positions.max_turn:
             self._set_turn(0)
         self._play_button.configure(text="Pause")
-        self._play_job = self._root.after(700, self._advance_playback)
+        self._play_job = self._root.after(round(self._playback_delay * self._speed_coef), self._advance_playback)
 
     def _advance_playback(self) -> None:
         self._play_job = None
@@ -93,7 +116,7 @@ class TkinterGUI:
             return
         self._set_turn(self._current_turn + 1)
         if self._current_turn < self._turn_positions.max_turn:
-            self._play_job = self._root.after(700, self._advance_playback)
+            self._play_job = self._root.after(round(self._playback_delay * self._speed_coef), self._advance_playback)
         else:
             self._stop_playback()
 

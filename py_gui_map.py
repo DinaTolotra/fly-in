@@ -177,7 +177,7 @@ class SimulationMapCanvas(tk.Canvas):
             for index, drone in enumerate(drones):
                 ring, slot = divmod(index, 10)
                 radius = 30 + ring * 13
-                angle = 2 * pi * slot / per_ring
+                angle = (2 * pi * slot / per_ring) + (pi * (ring % 2) / 10)
                 x = center_x + cos(angle) * radius
                 y = center_y + sin(angle) * radius
                 color = self._DRONE_COLORS[drone.id % len(self._DRONE_COLORS)]
