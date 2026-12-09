@@ -16,7 +16,7 @@ lint-strict:
 	@uv run flake8 $(PYTHON_FILES)
 
 clean:
-	@rm -rf __pycache__ .mypy_cache .pytest_cache .ruff_cache .coverage htmlcov build dist
+	@rm -rf __pycache__ .mypy_cache
 
 fclean: clean
 	@rm -rf .venv

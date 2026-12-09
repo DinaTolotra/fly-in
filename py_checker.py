@@ -1,12 +1,10 @@
-from py_model import Drone
+from py_model import Drone, Hub
 from py_model import HubList, ConnectionList
+from py_model import HubType
 import py_config
 
 
 class DroneChecker:
-    """Check drone count
-    """
-
     def __init__(self, drone_list: list[Drone]) -> None:
         drone_count = len(drone_list)
         if drone_count <= 0:
@@ -17,9 +15,6 @@ class DroneChecker:
 
 
 class ConnectionChecker:
-    """Check connection duplicate and self-loop
-    """
-
     def __init__(self, conn_list: ConnectionList, hub_list: HubList) -> None:
         conn_count = len(conn_list)
         hub_pair = {
@@ -51,9 +46,6 @@ class ConnectionChecker:
 
 
 class HubChecker:
-    """Check Hub position overlap
-    """
-
     def __init__(self, hub_list: HubList) -> None:
         hub_pos = {hub.position for hub in hub_list.data}
         for hub in hub_list.data:
@@ -66,10 +58,27 @@ class HubChecker:
                 )
 
 
-class MapChecker:
-    """Run specialized data checker
-    """
+class PathChecker:
+    def __init__(self, hub_list: HubList, conn_list: ConnectionList) -> None:
+        connected: set[Hub] = set()
+        connected.add(hub_list.start_hub)
+        while hub_list.end_hub not in connected:
+            new_connected: set[Hub] = set()
+            for conn in conn_list.data:
+                if conn.first.hub_type == HubType.BLOCKED:
+                    continue 
+                if conn.second.hub_type == HubType.BLOCKED:
+                    continue
+                if conn.first in connected:
+                    new_connected.add(conn.second)
+                elif conn.second in connected:
+                    new_connected.add(conn.first)
+            if not new_connected.difference(connected):
+                raise ValueError("no valid path from start hub to end hub")
+            connected.update(new_connected)
 
+
+class MapChecker:
     def __init__(
             self, drone_list: list[Drone],
             hub_list: HubList,
@@ -78,6 +87,7 @@ class MapChecker:
         _ = DroneChecker(drone_list)
         _ = ConnectionChecker(conn_list, hub_list)
         _ = HubChecker(hub_list)
+        _ = PathChecker(hub_list, conn_list)
 
 
 __all__ = [

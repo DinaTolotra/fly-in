@@ -1,13 +1,17 @@
-from py_utils import Parser, ArgParser, Graph, ParseError
-from py_checker import MapChecker
-from py_model import Path
-from py_model import TurnTracker
-from py_model import Moving, Waiting
-from py_model import HubType, Drone
-from py_algo import Algo, Simulation
-from py_logger import Logger
+try:
+    from py_utils import Parser, ArgParser, Graph
+    from py_checker import MapChecker
+    from py_model import Path
+    from py_model import TurnTracker
+    from py_model import Moving, Waiting
+    from py_model import HubType, Drone
+    from py_algo import Algo, Simulation
+    from py_logger import Logger
 
-from collections.abc import Generator
+    from collections.abc import Generator
+except KeyboardInterrupt:
+    print("Interruption encountered, stopping...")
+    raise SystemExit(1) from None
 
 
 class Main:
@@ -23,9 +27,16 @@ class Main:
                 self._hub_list,
                 self._conn_list
             ) = parser.parse()
-            if not self.check_data():
-                raise ValueError()
-        except ParseError as err:
+        except Exception as err:
+            self.logger.print_error(str(err))
+            raise Exception(err)
+        try:
+            _ = MapChecker(
+                self._drone_list,
+                self._hub_list,
+                self._conn_list
+            )
+        except Exception as err:
             self.logger.print_error(str(err))
             raise Exception(err)
         self._graph = Graph(
@@ -39,26 +50,12 @@ class Main:
             self._hub_list.end_hub.hub_id
         )
         self._path = self.get_top_k_path(2)
-        if not self._path:
-            raise ValueError("no path from start hub to end hub")
         self._simulator = Simulation(
             self._drone_list,
             self._hub_list,
             self._conn_list,
             self._path
         )
-
-    def check_data(self) -> bool:
-        try:
-            _ = MapChecker(
-                self._drone_list,
-                self._hub_list,
-                self._conn_list
-            )
-        except ValueError as err:
-            self.logger.print_error(f"invalid map: {err}")
-            return False
-        return True
 
     def get_path(self) -> Generator[Path, None, None]:
         path_count = len(self._path)
@@ -129,7 +126,9 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
-    except Exception as err:
-        print(err)
-        print("Stopped")
+    except Exception:
+        print("Error encountered, stopping...")
+        raise SystemExit(1) from None
+    except KeyboardInterrupt:
+        print("Interruption encountered, stopping...")
         raise SystemExit(1) from None
