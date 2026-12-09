@@ -136,9 +136,12 @@ class DroneActionTracker:
 
 
 class TurnTracker:
-    def __init__(self, drone_list: list[Drone]) -> None:
+    def __init__(
+        self, drone_list: list[Drone], initial_hub: Hub | None = None
+    ) -> None:
         self._turn = 0
         self._drone_list = drone_list
+        self._initial_hub = initial_hub
         self._max_turn = max(
             self._drone_list,
             key=lambda drone: drone.action_count
@@ -154,3 +157,18 @@ class TurnTracker:
             for drone in self._drone_list
             if turn < drone.action_count
         }
+
+    def get_position(self, turn: int) -> dict[Drone, Hub]:
+        if self._initial_hub is None:
+            raise ValueError("initial hub is required to track positions")
+        if not 0 <= turn <= self._max_turn:
+            raise ValueError("turn out of range")
+
+        positions = {
+            drone: self._initial_hub for drone in self._drone_list
+        }
+        for action_turn in range(turn):
+            for drone in self._drone_list:
+                if action_turn < drone.action_count:
+                    positions[drone] = drone.get_action(action_turn).target
+        return positions
