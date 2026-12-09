@@ -40,7 +40,7 @@ class SimulationModel:
         self._tour_count = tour_count + 2
         self._hub_per_tour = np.zeros((hub_count, self._tour_count), float)
         self._conn_per_tour = np.zeros(
-            (hub_count, hub_count, self._tour_count)
+            (hub_count, hub_count, self._tour_count), int
         )
         for hub in self._hub_list.data:
             self._hub_per_tour[hub.hub_id][:] = hub.max_drone

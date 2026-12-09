@@ -27,10 +27,16 @@ class ArgParser:
     @property
     def path(self) -> Path:
         try:
-            return self.arg.map_file
+            map_file = self.arg.map_file
         except Exception:
             raise RuntimeError("path not found in arg")
+        if isinstance(map_file, Path):
+            return map_file
+        raise RuntimeError("invalid path type in arg")
 
     @property
     def gui_mode(self) -> bool:
-        return self.arg.gui
+        gui = self.arg.gui
+        if isinstance(gui, bool):
+            return gui
+        raise RuntimeError("invalid gui type in arg")

@@ -128,22 +128,17 @@ class SimulationMapCanvas(tk.Canvas):
         fill = self._hub_color(hub)
         outline_width = 4 if hub.hub_type == HubType.PRIORITY else 2
         self.create_oval(
-            x - radius,
-            y - radius,
-            x + radius,
-            y + radius,
+            x - radius, y - radius,
+            x + radius, y + radius,
             fill=fill,
             outline="#263238",
             width=outline_width,
         )
         if hub.hub_type == HubType.RESTRICTED:
             self.create_oval(
-                x - radius - 5,
-                y - radius - 5,
-                x + radius + 5,
-                y + radius + 5,
-                outline="#59636e",
-                dash=(4, 3),
+                x - radius - 5, y - radius - 5,
+                x + radius + 5, y + radius + 5,
+                outline="#59636e", dash=(4, 3),
             )
         elif hub.hub_type == HubType.BLOCKED:
             self.create_line(
@@ -153,8 +148,7 @@ class SimulationMapCanvas(tk.Canvas):
                 x - 12, y + 12, x + 12, y - 12, fill="#ffffff", width=3
             )
         self.create_text(
-            x,
-            y,
+            x, y,
             text=hub.hub_name,
             fill=self._text_color(fill),
             font=("TkDefaultFont", 6),
@@ -162,8 +156,7 @@ class SimulationMapCanvas(tk.Canvas):
         )
         if hub.max_drone < float("inf"):
             self.create_text(
-                x,
-                y + radius - 6,
+                x, y + radius - 6,
                 text=str(int(hub.max_drone)),
                 fill=self._text_color(fill),
                 font=("TkDefaultFont", 6),
@@ -183,7 +176,7 @@ class SimulationMapCanvas(tk.Canvas):
             per_ring = min(len(drones), 10)
             for index, drone in enumerate(drones):
                 ring, slot = divmod(index, 10)
-                radius = 22 + ring * 13
+                radius = 30 + ring * 13
                 angle = 2 * pi * slot / per_ring
                 x = center_x + cos(angle) * radius
                 y = center_y + sin(angle) * radius

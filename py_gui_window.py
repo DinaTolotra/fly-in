@@ -6,7 +6,6 @@ from py_gui_map import SimulationMapCanvas
 from py_model import (
     ConnectionList, HubList,
     Drone,
-    Moving, Waiting,
     TurnTracker
 )
 

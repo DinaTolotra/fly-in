@@ -120,7 +120,7 @@ class Main:
         return path
 
 
-def main():
+def main() -> None:
     app = Main()
     app.simulate_all_drone()
     app.run()
