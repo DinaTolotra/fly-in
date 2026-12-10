@@ -26,6 +26,13 @@ This collection contains carefully crafted maps designed to test different aspec
 **Target**: Research and algorithmic limits exploration
 - `01_the_impossible_dream.txt` - **THE IMPOSSIBLE DREAM** - Quasi-unsolvable challenge (25 drones)
 
+### ❌ Invalid Maps
+**Target**: Input validation testing
+- `01_too_many_drones.txt` - Exceeds the 250-drone maximum
+- `02_too_many_hubs.txt` - Exceeds the 250-hub maximum
+- `03_no_path.txt` - No route connects the start and goal
+- `04_blocked_path.txt` - The only route passes through a blocked hub
+
 > ⚠️ **WARNING**: Challenger maps are designed to push algorithmic limits and may not be solvable by most implementations. They are intended for research, stress testing, and algorithmic exploration rather than validation. The goal is to challenge the boundaries of what's possible, not to pass evaluation criteria.
 
 > 🏆 **CHALLENGE RECORD**: The reference implementation solves "The Impossible Dream" in **45 turns**. Can you beat this record? This serves as a benchmark for algorithmic optimization and provides a concrete goal for advanced implementations.
@@ -63,7 +70,7 @@ Cycles in the graph that can cause infinite loops in poorly designed algorithms.
 
 ## Expected Behavior
 
-All maps are designed to be solvable with a well-implemented algorithm. However:
+All challenge maps are designed to be solvable with a well-implemented algorithm. Invalid maps are expected to fail validation. However:
 
 - **Easy maps**: Should solve quickly with any reasonable approach
 - **Medium maps**: May require backtracking, path optimization, or capacity management

@@ -1,0 +1,8 @@
+# Invalid: start and goal are disconnected.
+nb_drones: 1
+
+start_hub: start 0 0
+hub: isolated 1 0
+end_hub: goal 2 0
+
+connection: start-isolated

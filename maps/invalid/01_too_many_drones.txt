@@ -1,0 +1,7 @@
+# Invalid: drone count exceeds the configured maximum of 250.
+nb_drones: 251
+
+start_hub: start 0 0
+end_hub: goal 1 0
+
+connection: start-goal

@@ -82,11 +82,11 @@ class Main:
     def _print_action(self, drone: Drone, action: Drone.Action) -> None:
         if isinstance(action, Moving):
             if action.target.hub_type == HubType.RESTRICTED:
-                print(f"D{drone.id}-{action.connection}", end=" ")
-            print(f"D{drone.id}-{action.target}", end=" ")
+                print(f"D{drone.id + 1}-{action.connection}", end=" ")
+            print(f"D{drone.id + 1}-{action.target}", end=" ")
         elif isinstance(action, Waiting):
             if action.is_restricted:
-                print(f"D{drone.id}-{action.target.hub_name}", end=" ")
+                print(f"D{drone.id + 1}-{action.target.hub_name}", end=" ")
 
     def run(self) -> None:
         if self.gui_mode:

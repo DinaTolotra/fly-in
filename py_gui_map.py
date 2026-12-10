@@ -190,7 +190,7 @@ class SimulationMapCanvas(tk.Canvas):
                 )
                 self.create_text(
                     x, y,
-                    text=str(drone.id),
+                    text=str(drone.id + 1),
                     fill="#ffffff",
                     font=("TkDefaultFont", 8, "bold"),
                 )

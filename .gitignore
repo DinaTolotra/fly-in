@@ -11,3 +11,6 @@ wheels/
 
 # env config
 .vscode
+
+# 42 subject
+*.subject.pdf

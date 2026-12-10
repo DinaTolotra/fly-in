@@ -47,6 +47,11 @@ class ConnectionChecker:
 
 class HubChecker:
     def __init__(self, hub_list: HubList) -> None:
+        max_count = py_config.config.hub_count_max_included
+        if len(hub_list) > max_count:
+            raise ValueError(
+                f"invalid drone count: at most {max_count} drone"
+            )
         hub_pos = {hub.position for hub in hub_list.data}
         for hub in hub_list.data:
             try:

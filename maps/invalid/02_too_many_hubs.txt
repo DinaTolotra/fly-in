@@ -1,0 +1,505 @@
+# Invalid: 251 hubs exceed the configured maximum of 250.
+nb_drones: 1
+
+start_hub: start 0 0
+hub: hub_001 1 0
+hub: hub_002 2 0
+hub: hub_003 3 0
+hub: hub_004 4 0
+hub: hub_005 5 0
+hub: hub_006 6 0
+hub: hub_007 7 0
+hub: hub_008 8 0
+hub: hub_009 9 0
+hub: hub_010 10 0
+hub: hub_011 11 0
+hub: hub_012 12 0
+hub: hub_013 13 0
+hub: hub_014 14 0
+hub: hub_015 15 0
+hub: hub_016 16 0
+hub: hub_017 17 0
+hub: hub_018 18 0
+hub: hub_019 19 0
+hub: hub_020 20 0
+hub: hub_021 21 0
+hub: hub_022 22 0
+hub: hub_023 23 0
+hub: hub_024 24 0
+hub: hub_025 25 0
+hub: hub_026 26 0
+hub: hub_027 27 0
+hub: hub_028 28 0
+hub: hub_029 29 0
+hub: hub_030 30 0
+hub: hub_031 31 0
+hub: hub_032 32 0
+hub: hub_033 33 0
+hub: hub_034 34 0
+hub: hub_035 35 0
+hub: hub_036 36 0
+hub: hub_037 37 0
+hub: hub_038 38 0
+hub: hub_039 39 0
+hub: hub_040 40 0
+hub: hub_041 41 0
+hub: hub_042 42 0
+hub: hub_043 43 0
+hub: hub_044 44 0
+hub: hub_045 45 0
+hub: hub_046 46 0
+hub: hub_047 47 0
+hub: hub_048 48 0
+hub: hub_049 49 0
+hub: hub_050 50 0
+hub: hub_051 51 0
+hub: hub_052 52 0
+hub: hub_053 53 0
+hub: hub_054 54 0
+hub: hub_055 55 0
+hub: hub_056 56 0
+hub: hub_057 57 0
+hub: hub_058 58 0
+hub: hub_059 59 0
+hub: hub_060 60 0
+hub: hub_061 61 0
+hub: hub_062 62 0
+hub: hub_063 63 0
+hub: hub_064 64 0
+hub: hub_065 65 0
+hub: hub_066 66 0
+hub: hub_067 67 0
+hub: hub_068 68 0
+hub: hub_069 69 0
+hub: hub_070 70 0
+hub: hub_071 71 0
+hub: hub_072 72 0
+hub: hub_073 73 0
+hub: hub_074 74 0
+hub: hub_075 75 0
+hub: hub_076 76 0
+hub: hub_077 77 0
+hub: hub_078 78 0
+hub: hub_079 79 0
+hub: hub_080 80 0
+hub: hub_081 81 0
+hub: hub_082 82 0
+hub: hub_083 83 0
+hub: hub_084 84 0
+hub: hub_085 85 0
+hub: hub_086 86 0
+hub: hub_087 87 0
+hub: hub_088 88 0
+hub: hub_089 89 0
+hub: hub_090 90 0
+hub: hub_091 91 0
+hub: hub_092 92 0
+hub: hub_093 93 0
+hub: hub_094 94 0
+hub: hub_095 95 0
+hub: hub_096 96 0
+hub: hub_097 97 0
+hub: hub_098 98 0
+hub: hub_099 99 0
+hub: hub_100 100 0
+hub: hub_101 101 0
+hub: hub_102 102 0
+hub: hub_103 103 0
+hub: hub_104 104 0
+hub: hub_105 105 0
+hub: hub_106 106 0
+hub: hub_107 107 0
+hub: hub_108 108 0
+hub: hub_109 109 0
+hub: hub_110 110 0
+hub: hub_111 111 0
+hub: hub_112 112 0
+hub: hub_113 113 0
+hub: hub_114 114 0
+hub: hub_115 115 0
+hub: hub_116 116 0
+hub: hub_117 117 0
+hub: hub_118 118 0
+hub: hub_119 119 0
+hub: hub_120 120 0
+hub: hub_121 121 0
+hub: hub_122 122 0
+hub: hub_123 123 0
+hub: hub_124 124 0
+hub: hub_125 125 0
+hub: hub_126 126 0
+hub: hub_127 127 0
+hub: hub_128 128 0
+hub: hub_129 129 0
+hub: hub_130 130 0
+hub: hub_131 131 0
+hub: hub_132 132 0
+hub: hub_133 133 0
+hub: hub_134 134 0
+hub: hub_135 135 0
+hub: hub_136 136 0
+hub: hub_137 137 0
+hub: hub_138 138 0
+hub: hub_139 139 0
+hub: hub_140 140 0
+hub: hub_141 141 0
+hub: hub_142 142 0
+hub: hub_143 143 0
+hub: hub_144 144 0
+hub: hub_145 145 0
+hub: hub_146 146 0
+hub: hub_147 147 0
+hub: hub_148 148 0
+hub: hub_149 149 0
+hub: hub_150 150 0
+hub: hub_151 151 0
+hub: hub_152 152 0
+hub: hub_153 153 0
+hub: hub_154 154 0
+hub: hub_155 155 0
+hub: hub_156 156 0
+hub: hub_157 157 0
+hub: hub_158 158 0
+hub: hub_159 159 0
+hub: hub_160 160 0
+hub: hub_161 161 0
+hub: hub_162 162 0
+hub: hub_163 163 0
+hub: hub_164 164 0
+hub: hub_165 165 0
+hub: hub_166 166 0
+hub: hub_167 167 0
+hub: hub_168 168 0
+hub: hub_169 169 0
+hub: hub_170 170 0
+hub: hub_171 171 0
+hub: hub_172 172 0
+hub: hub_173 173 0
+hub: hub_174 174 0
+hub: hub_175 175 0
+hub: hub_176 176 0
+hub: hub_177 177 0
+hub: hub_178 178 0
+hub: hub_179 179 0
+hub: hub_180 180 0
+hub: hub_181 181 0
+hub: hub_182 182 0
+hub: hub_183 183 0
+hub: hub_184 184 0
+hub: hub_185 185 0
+hub: hub_186 186 0
+hub: hub_187 187 0
+hub: hub_188 188 0
+hub: hub_189 189 0
+hub: hub_190 190 0
+hub: hub_191 191 0
+hub: hub_192 192 0
+hub: hub_193 193 0
+hub: hub_194 194 0
+hub: hub_195 195 0
+hub: hub_196 196 0
+hub: hub_197 197 0
+hub: hub_198 198 0
+hub: hub_199 199 0
+hub: hub_200 200 0
+hub: hub_201 201 0
+hub: hub_202 202 0
+hub: hub_203 203 0
+hub: hub_204 204 0
+hub: hub_205 205 0
+hub: hub_206 206 0
+hub: hub_207 207 0
+hub: hub_208 208 0
+hub: hub_209 209 0
+hub: hub_210 210 0
+hub: hub_211 211 0
+hub: hub_212 212 0
+hub: hub_213 213 0
+hub: hub_214 214 0
+hub: hub_215 215 0
+hub: hub_216 216 0
+hub: hub_217 217 0
+hub: hub_218 218 0
+hub: hub_219 219 0
+hub: hub_220 220 0
+hub: hub_221 221 0
+hub: hub_222 222 0
+hub: hub_223 223 0
+hub: hub_224 224 0
+hub: hub_225 225 0
+hub: hub_226 226 0
+hub: hub_227 227 0
+hub: hub_228 228 0
+hub: hub_229 229 0
+hub: hub_230 230 0
+hub: hub_231 231 0
+hub: hub_232 232 0
+hub: hub_233 233 0
+hub: hub_234 234 0
+hub: hub_235 235 0
+hub: hub_236 236 0
+hub: hub_237 237 0
+hub: hub_238 238 0
+hub: hub_239 239 0
+hub: hub_240 240 0
+hub: hub_241 241 0
+hub: hub_242 242 0
+hub: hub_243 243 0
+hub: hub_244 244 0
+hub: hub_245 245 0
+hub: hub_246 246 0
+hub: hub_247 247 0
+hub: hub_248 248 0
+hub: hub_249 249 0
+end_hub: goal 250 0
+
+connection: start-hub_001
+connection: hub_001-hub_002
+connection: hub_002-hub_003
+connection: hub_003-hub_004
+connection: hub_004-hub_005
+connection: hub_005-hub_006
+connection: hub_006-hub_007
+connection: hub_007-hub_008
+connection: hub_008-hub_009
+connection: hub_009-hub_010
+connection: hub_010-hub_011
+connection: hub_011-hub_012
+connection: hub_012-hub_013
+connection: hub_013-hub_014
+connection: hub_014-hub_015
+connection: hub_015-hub_016
+connection: hub_016-hub_017
+connection: hub_017-hub_018
+connection: hub_018-hub_019
+connection: hub_019-hub_020
+connection: hub_020-hub_021
+connection: hub_021-hub_022
+connection: hub_022-hub_023
+connection: hub_023-hub_024
+connection: hub_024-hub_025
+connection: hub_025-hub_026
+connection: hub_026-hub_027
+connection: hub_027-hub_028
+connection: hub_028-hub_029
+connection: hub_029-hub_030
+connection: hub_030-hub_031
+connection: hub_031-hub_032
+connection: hub_032-hub_033
+connection: hub_033-hub_034
+connection: hub_034-hub_035
+connection: hub_035-hub_036
+connection: hub_036-hub_037
+connection: hub_037-hub_038
+connection: hub_038-hub_039
+connection: hub_039-hub_040
+connection: hub_040-hub_041
+connection: hub_041-hub_042
+connection: hub_042-hub_043
+connection: hub_043-hub_044
+connection: hub_044-hub_045
+connection: hub_045-hub_046
+connection: hub_046-hub_047
+connection: hub_047-hub_048
+connection: hub_048-hub_049
+connection: hub_049-hub_050
+connection: hub_050-hub_051
+connection: hub_051-hub_052
+connection: hub_052-hub_053
+connection: hub_053-hub_054
+connection: hub_054-hub_055
+connection: hub_055-hub_056
+connection: hub_056-hub_057
+connection: hub_057-hub_058
+connection: hub_058-hub_059
+connection: hub_059-hub_060
+connection: hub_060-hub_061
+connection: hub_061-hub_062
+connection: hub_062-hub_063
+connection: hub_063-hub_064
+connection: hub_064-hub_065
+connection: hub_065-hub_066
+connection: hub_066-hub_067
+connection: hub_067-hub_068
+connection: hub_068-hub_069
+connection: hub_069-hub_070
+connection: hub_070-hub_071
+connection: hub_071-hub_072
+connection: hub_072-hub_073
+connection: hub_073-hub_074
+connection: hub_074-hub_075
+connection: hub_075-hub_076
+connection: hub_076-hub_077
+connection: hub_077-hub_078
+connection: hub_078-hub_079
+connection: hub_079-hub_080
+connection: hub_080-hub_081
+connection: hub_081-hub_082
+connection: hub_082-hub_083
+connection: hub_083-hub_084
+connection: hub_084-hub_085
+connection: hub_085-hub_086
+connection: hub_086-hub_087
+connection: hub_087-hub_088
+connection: hub_088-hub_089
+connection: hub_089-hub_090
+connection: hub_090-hub_091
+connection: hub_091-hub_092
+connection: hub_092-hub_093
+connection: hub_093-hub_094
+connection: hub_094-hub_095
+connection: hub_095-hub_096
+connection: hub_096-hub_097
+connection: hub_097-hub_098
+connection: hub_098-hub_099
+connection: hub_099-hub_100
+connection: hub_100-hub_101
+connection: hub_101-hub_102
+connection: hub_102-hub_103
+connection: hub_103-hub_104
+connection: hub_104-hub_105
+connection: hub_105-hub_106
+connection: hub_106-hub_107
+connection: hub_107-hub_108
+connection: hub_108-hub_109
+connection: hub_109-hub_110
+connection: hub_110-hub_111
+connection: hub_111-hub_112
+connection: hub_112-hub_113
+connection: hub_113-hub_114
+connection: hub_114-hub_115
+connection: hub_115-hub_116
+connection: hub_116-hub_117
+connection: hub_117-hub_118
+connection: hub_118-hub_119
+connection: hub_119-hub_120
+connection: hub_120-hub_121
+connection: hub_121-hub_122
+connection: hub_122-hub_123
+connection: hub_123-hub_124
+connection: hub_124-hub_125
+connection: hub_125-hub_126
+connection: hub_126-hub_127
+connection: hub_127-hub_128
+connection: hub_128-hub_129
+connection: hub_129-hub_130
+connection: hub_130-hub_131
+connection: hub_131-hub_132
+connection: hub_132-hub_133
+connection: hub_133-hub_134
+connection: hub_134-hub_135
+connection: hub_135-hub_136
+connection: hub_136-hub_137
+connection: hub_137-hub_138
+connection: hub_138-hub_139
+connection: hub_139-hub_140
+connection: hub_140-hub_141
+connection: hub_141-hub_142
+connection: hub_142-hub_143
+connection: hub_143-hub_144
+connection: hub_144-hub_145
+connection: hub_145-hub_146
+connection: hub_146-hub_147
+connection: hub_147-hub_148
+connection: hub_148-hub_149
+connection: hub_149-hub_150
+connection: hub_150-hub_151
+connection: hub_151-hub_152
+connection: hub_152-hub_153
+connection: hub_153-hub_154
+connection: hub_154-hub_155
+connection: hub_155-hub_156
+connection: hub_156-hub_157
+connection: hub_157-hub_158
+connection: hub_158-hub_159
+connection: hub_159-hub_160
+connection: hub_160-hub_161
+connection: hub_161-hub_162
+connection: hub_162-hub_163
+connection: hub_163-hub_164
+connection: hub_164-hub_165
+connection: hub_165-hub_166
+connection: hub_166-hub_167
+connection: hub_167-hub_168
+connection: hub_168-hub_169
+connection: hub_169-hub_170
+connection: hub_170-hub_171
+connection: hub_171-hub_172
+connection: hub_172-hub_173
+connection: hub_173-hub_174
+connection: hub_174-hub_175
+connection: hub_175-hub_176
+connection: hub_176-hub_177
+connection: hub_177-hub_178
+connection: hub_178-hub_179
+connection: hub_179-hub_180
+connection: hub_180-hub_181
+connection: hub_181-hub_182
+connection: hub_182-hub_183
+connection: hub_183-hub_184
+connection: hub_184-hub_185
+connection: hub_185-hub_186
+connection: hub_186-hub_187
+connection: hub_187-hub_188
+connection: hub_188-hub_189
+connection: hub_189-hub_190
+connection: hub_190-hub_191
+connection: hub_191-hub_192
+connection: hub_192-hub_193
+connection: hub_193-hub_194
+connection: hub_194-hub_195
+connection: hub_195-hub_196
+connection: hub_196-hub_197
+connection: hub_197-hub_198
+connection: hub_198-hub_199
+connection: hub_199-hub_200
+connection: hub_200-hub_201
+connection: hub_201-hub_202
+connection: hub_202-hub_203
+connection: hub_203-hub_204
+connection: hub_204-hub_205
+connection: hub_205-hub_206
+connection: hub_206-hub_207
+connection: hub_207-hub_208
+connection: hub_208-hub_209
+connection: hub_209-hub_210
+connection: hub_210-hub_211
+connection: hub_211-hub_212
+connection: hub_212-hub_213
+connection: hub_213-hub_214
+connection: hub_214-hub_215
+connection: hub_215-hub_216
+connection: hub_216-hub_217
+connection: hub_217-hub_218
+connection: hub_218-hub_219
+connection: hub_219-hub_220
+connection: hub_220-hub_221
+connection: hub_221-hub_222
+connection: hub_222-hub_223
+connection: hub_223-hub_224
+connection: hub_224-hub_225
+connection: hub_225-hub_226
+connection: hub_226-hub_227
+connection: hub_227-hub_228
+connection: hub_228-hub_229
+connection: hub_229-hub_230
+connection: hub_230-hub_231
+connection: hub_231-hub_232
+connection: hub_232-hub_233
+connection: hub_233-hub_234
+connection: hub_234-hub_235
+connection: hub_235-hub_236
+connection: hub_236-hub_237
+connection: hub_237-hub_238
+connection: hub_238-hub_239
+connection: hub_239-hub_240
+connection: hub_240-hub_241
+connection: hub_241-hub_242
+connection: hub_242-hub_243
+connection: hub_243-hub_244
+connection: hub_244-hub_245
+connection: hub_245-hub_246
+connection: hub_246-hub_247
+connection: hub_247-hub_248
+connection: hub_248-hub_249
+connection: hub_249-goal

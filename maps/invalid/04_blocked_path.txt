@@ -1,0 +1,9 @@
+# Invalid: the only route from start to goal passes through a blocked hub.
+nb_drones: 1
+
+start_hub: start 0 0
+hub: barrier 1 0 [zone=blocked]
+end_hub: goal 2 0
+
+connection: start-barrier
+connection: barrier-goal
