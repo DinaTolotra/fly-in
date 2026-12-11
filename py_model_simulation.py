@@ -55,14 +55,20 @@ class SimulationModel:
             raise ValueError("tour out of range")
         if not (0 <= hub_id < len(self._hub_list)):
             raise ValueError("invalid hub id")
-        return self._hub_per_tour[hub_id][tour]
+        cpt = self._hub_per_tour[hub_id][tour]
+        if isinstance(float(cpt), float):
+            return float(cpt)
+        raise RuntimeError("invalid data type")
 
     def get_conn_cpt(self, conn: Connection, tour: int) -> int:
         if not (0 <= tour < self._tour_count):
             raise ValueError("tour out of range")
         i1 = conn.first.hub_id
         i2 = conn.second.hub_id
-        return self._conn_per_tour[i1][i2][tour]
+        cpt = self._conn_per_tour[i1][i2][tour]
+        if isinstance(float(cpt), float):
+            return int(cpt)
+        raise RuntimeError("invalid data type")
 
     def decrement_hub_cpt(self, hub_id: int, tour: int) -> None:
         if not (0 <= tour < self._tour_count):

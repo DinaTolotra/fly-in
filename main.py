@@ -83,22 +83,13 @@ class Main:
         if isinstance(action, Moving):
             if action.target.hub_type == HubType.RESTRICTED:
                 print(f"D{drone.id + 1}-{action.connection}", end=" ")
-            print(f"D{drone.id + 1}-{action.target}", end=" ")
+            else:
+                print(f"D{drone.id + 1}-{action.target}", end=" ")
         elif isinstance(action, Waiting):
             if action.is_restricted:
                 print(f"D{drone.id + 1}-{action.target.hub_name}", end=" ")
 
     def run(self) -> None:
-        if self.gui_mode:
-            from py_gui import TkinterGUI
-
-            TkinterGUI(
-                self._drone_list,
-                self._hub_list,
-                self._conn_list,
-            ).run()
-            return
-
         turn_tracker = TurnTracker(self._drone_list)
 
         for turn in range(turn_tracker.max_turn):
@@ -108,6 +99,15 @@ class Main:
                 action = turn_action[drone]
                 self._print_action(drone, action)
             print()
+
+        if self.gui_mode:
+            from py_gui import TkinterGUI
+
+            TkinterGUI(
+                self._drone_list,
+                self._hub_list,
+                self._conn_list,
+            ).run()
 
     def get_top_k_path(self, k: int) -> list[Path]:
         shortest_path = self._algo.yen_algo(k)

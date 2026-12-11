@@ -47,7 +47,7 @@ class HubType(Enum):
 class Hub(BaseModel):
     hub_id: Annotated[int, Field(ge=0, default=0)]
     hub_role: Annotated[HubRole, Field(default=HubRole.HUB)]
-    hub_name: Annotated[str, Field(pattern="^[a-zA-Z0-9_]+$")]
+    hub_name: Annotated[str, Field(pattern="^[^- ]+$")]
     position: Annotated[tuple[float, float], Field()]
     hub_type: Annotated[HubType, Field(default=HubType.NORMAL)]
     color: Annotated[

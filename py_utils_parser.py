@@ -30,13 +30,13 @@ class Parser():
             r"^nb_drones: (?P<nb>[0-9]+)$"
         )
         self.hub_pattern = re.compile(
-            r"^(?P<role>[a-zA-Z_]+):\s+(?P<name>[a-zA-Z0-9_]+)\s+"
+            r"^(?P<role>[a-zA-Z_]+):\s+(?P<name>[^- ]+)\s+"
             r"(?P<x>-?[0-9]+)\s+(?P<y>-?[0-9]+)"
             r"(?:\s+\[(?P<metadata>[^]]*)\])?$"
         )
         self.connection_pattern = re.compile(
-            r"^connection:\s+(?P<first>[a-zA-Z0-9_]+)-"
-            r"(?P<second>[a-zA-Z0-9_]+)"
+            r"^connection:\s+(?P<first>[^- ]+)-"
+            r"(?P<second>[^- ]+)"
             r"(?:\s+\[max_link_capacity=(?P<capacity>[0-9]+)\])?$"
         )
         self.connection_last_id = 0
@@ -266,7 +266,7 @@ class Parser():
             raise ParseError(
                 self.file.absolute().name,
                 line_nb,
-                "max_drones must be positive"
+                "max_drones must be positive integer"
             )
 
         hub = Hub(
