@@ -2,6 +2,8 @@ import numpy as np
 
 
 class Algo:
+    """Find weighted routes through a graph represented by a matrix."""
+
     def __init__(
             self,
             matrix: np.ndarray,
@@ -12,6 +14,7 @@ class Algo:
         self._dst = dst
 
     def yen_algo(self, k: int) -> list[tuple[list[int], float]]:
+        """Return up to k loopless routes ordered by total weight."""
         shortest: list[tuple[list[int], float]] = []
         candidate: list[tuple[list[int], float]] = []
 

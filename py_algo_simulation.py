@@ -7,6 +7,8 @@ from py_model import Path
 
 
 class Simulation:
+    """Schedule drone paths while tracking turn-based capacities."""
+
     def __init__(
             self,
             drone_list: list[Drone],
@@ -34,9 +36,11 @@ class Simulation:
 
     @property
     def position_tracker(self) -> DronePositionTracker:
+        """Return the tracker holding each drone's current hub."""
         return self._position_tracker
 
     def make_drone_follow_path(self, drone: Drone, path: Path) -> int:
+        """Schedule one drone along a path and return its finish turn."""
         tour = 0
         for index in range(1, len(path.data)):
             curr_hub = self._position_tracker.position_of(drone)

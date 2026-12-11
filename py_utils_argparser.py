@@ -5,6 +5,8 @@ import py_config
 
 
 class ArgParser:
+    """Parse the map path and optional GUI command-line flag."""
+
     def __init__(self) -> None:
         self.parser = argparse.ArgumentParser(
             prog="fly-in",
@@ -26,6 +28,7 @@ class ArgParser:
 
     @property
     def path(self) -> Path:
+        """Return the selected map file path."""
         try:
             map_file = self.arg.map_file
         except Exception:
@@ -36,6 +39,7 @@ class ArgParser:
 
     @property
     def gui_mode(self) -> bool:
+        """Return whether graphical mode was requested."""
         gui = self.arg.gui
         if isinstance(gui, bool):
             return gui

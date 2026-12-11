@@ -15,6 +15,8 @@ from py_model import (
 
 
 class SimulationMapCanvas(tk.Canvas):
+    """Draw hubs, connections, and drone positions on a Tk canvas."""
+
     _DRONE_COLORS = (
         "#1f77b4",
         "#ff7f0e",
@@ -52,6 +54,7 @@ class SimulationMapCanvas(tk.Canvas):
         self.bind("<Configure>", self._on_resize)
 
     def show_turn(self, positions: dict[Drone, Hub]) -> None:
+        """Update the displayed positions and redraw the map."""
         self._positions = positions
         self._draw_map()
 

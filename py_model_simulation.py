@@ -6,6 +6,8 @@ import numpy as np
 
 
 class DronePositionTracker:
+    """Track each drone's current hub."""
+
     def __init__(
         self, drone_list: list[Drone], initial_hub: Hub
     ) -> None:
@@ -15,19 +17,24 @@ class DronePositionTracker:
         }
 
     def reset(self) -> None:
+        """Place every tracked drone back at the initial hub."""
         for drone in self._positions:
             self._positions[drone] = self._initial_hub
 
     def position_of(self, drone: Drone) -> Hub:
+        """Return the current hub of a tracked drone."""
         return self._positions[drone]
 
     def move(self, drone: Drone, hub: Hub) -> None:
+        """Update a tracked drone's current hub."""
         if drone not in self._positions:
             raise ValueError(f"unknown drone: {drone.id}")
         self._positions[drone] = hub
 
 
 class SimulationModel:
+    """Track remaining hub and connection capacity for each turn."""
+
     def __init__(
             self,
             tour_count: int,
@@ -51,6 +58,7 @@ class SimulationModel:
             self._conn_per_tour[i2][i1][:] = conn.max_link_capacity
 
     def get_hub_cpt(self, hub_id: int, tour: int) -> float:
+        """Return the remaining capacity of a hub for a turn."""
         if not (0 <= tour < self._tour_count):
             raise ValueError("tour out of range")
         if not (0 <= hub_id < len(self._hub_list)):
@@ -61,6 +69,7 @@ class SimulationModel:
         raise RuntimeError("invalid data type")
 
     def get_conn_cpt(self, conn: Connection, tour: int) -> int:
+        """Return the remaining connection capacity for a turn."""
         if not (0 <= tour < self._tour_count):
             raise ValueError("tour out of range")
         i1 = conn.first.hub_id
@@ -71,6 +80,7 @@ class SimulationModel:
         raise RuntimeError("invalid data type")
 
     def decrement_hub_cpt(self, hub_id: int, tour: int) -> None:
+        """Reserve one unit of hub capacity for a turn."""
         if not (0 <= tour < self._tour_count):
             raise ValueError("tour out of range")
         if not (0 <= hub_id < len(self._hub_list)):
@@ -78,6 +88,7 @@ class SimulationModel:
         self._hub_per_tour[hub_id][tour] -= 1
 
     def decrement_conn_cpt(self, conn: Connection, tour: int) -> None:
+        """Reserve one unit of connection capacity for a turn."""
         if not (0 <= tour < self._tour_count):
             raise ValueError("tour out of range")
         i1 = conn.first.hub_id

@@ -16,6 +16,8 @@ except KeyboardInterrupt:
 
 
 class Main:
+    """Build and run the command-line or graphical simulation."""
+
     def __init__(self) -> None:
         self.logger = Logger()
         arg_parser = ArgParser()
@@ -61,6 +63,7 @@ class Main:
         )
 
     def get_path(self) -> Generator[Path, None, None]:
+        """Yield candidate paths according to their relative costs."""
         path_count = len(self._path)
         while True:
             for i in range(path_count):
@@ -75,6 +78,7 @@ class Main:
                     yield p1
 
     def simulate_all_drone(self) -> None:
+        """Assign paths and schedule every drone in the simulation."""
         path_it = self.get_path()
 
         for drone in self._drone_list:
@@ -93,6 +97,7 @@ class Main:
                 print(f"D{drone.id + 1}-{action.target.hub_name}", end=" ")
 
     def run(self) -> None:
+        """Print the schedule and optionally open the graphical view."""
         turn_tracker = TurnTracker(self._drone_list)
 
         for turn in range(turn_tracker.max_turn):
@@ -113,6 +118,7 @@ class Main:
             ).run()
 
     def get_top_k_path(self, k: int) -> list[Path]:
+        """Return up to k candidate paths from start to end."""
         shortest_path = self._algo.yen_algo(k)
         path: list[Path] = []
         for p, d in shortest_path:
@@ -121,6 +127,7 @@ class Main:
 
 
 def main() -> None:
+    """Run the application using the parsed command-line options."""
     app = Main()
     app.simulate_all_drone()
     app.run()

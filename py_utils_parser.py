@@ -9,6 +9,8 @@ import py_config
 
 
 class ParseError(Exception):
+    """Report a map parsing failure with its file and line number."""
+
     def __init__(
         self,
         file: str,
@@ -21,6 +23,8 @@ class ParseError(Exception):
 
 
 class Parser():
+    """Parse a map file into drones, hubs, and connections."""
+
     def __init__(self, path: Path) -> None:
         if not Parser._check_file_permission(path):
             raise ValueError(f"invalid path: {path.absolute()}")
@@ -47,6 +51,7 @@ class Parser():
     def parse(
         self,
     ) -> tuple[list[Drone], HubList, ConnectionList]:
+        """Parse the complete map and return its model objects."""
         drone_count: int | None = None
         hub_dict: dict[str, Hub] = {}
         conn_list: list[Connection] = []
@@ -130,6 +135,7 @@ class Parser():
         )
 
     def get_drone_count(self, line_nb: int) -> int:
+        """Read and validate the drone count on the given line."""
         if line_nb > len(self.data):
             raise ValueError(f"invalid line number: {line_nb}")
         line = self.data[line_nb - 1]
@@ -156,6 +162,7 @@ class Parser():
         line_nb: int,
         hubs: dict[str, Hub]
     ) -> Connection:
+        """Parse a connection and resolve its endpoint hubs."""
         if line_nb > len(self.data):
             raise ValueError(f"invalid line number: {line_nb}")
         line = self.data[line_nb - 1]
@@ -193,6 +200,7 @@ class Parser():
         return connection
 
     def get_hub(self, line_nb: int) -> Hub:
+        """Parse one hub declaration and its optional metadata."""
         if line_nb > len(self.data):
             raise ValueError(f"invalid line number: {line_nb}")
         line = self.data[line_nb - 1]

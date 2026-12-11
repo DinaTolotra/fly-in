@@ -5,6 +5,8 @@ from py_model import HubList, ConnectionList
 
 
 class Graph:
+    """Build a weighted adjacency matrix from hubs and connections."""
+
     def __init__(
             self,
             drone_list: list[Drone],
@@ -29,4 +31,5 @@ class Graph:
 
     @property
     def matrix(self) -> np.ndarray:
+        """Return the graph's weighted adjacency matrix."""
         return self._matrix

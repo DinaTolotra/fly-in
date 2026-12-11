@@ -5,6 +5,8 @@ import py_config
 
 
 class DroneChecker:
+    """Validate the number of drones in a map."""
+
     def __init__(self, drone_list: list[Drone]) -> None:
         drone_count = len(drone_list)
         if drone_count <= 0:
@@ -15,6 +17,8 @@ class DroneChecker:
 
 
 class ConnectionChecker:
+    """Reject missing, duplicate, or self-loop connections."""
+
     def __init__(self, conn_list: ConnectionList, hub_list: HubList) -> None:
         conn_count = len(conn_list)
         hub_pair = {
@@ -46,6 +50,8 @@ class ConnectionChecker:
 
 
 class HubChecker:
+    """Validate hub count and ensure hub coordinates do not overlap."""
+
     def __init__(self, hub_list: HubList) -> None:
         max_count = py_config.config.hub_count_max_included
         if len(hub_list) > max_count:
@@ -64,6 +70,8 @@ class HubChecker:
 
 
 class PathChecker:
+    """Ensure a valid route connects the start and end hubs."""
+
     def __init__(self, hub_list: HubList, conn_list: ConnectionList) -> None:
         connected: set[Hub] = set()
         connected.add(hub_list.start_hub)
@@ -84,6 +92,8 @@ class PathChecker:
 
 
 class MapChecker:
+    """Run all map-level validation checks."""
+
     def __init__(
             self, drone_list: list[Drone],
             hub_list: HubList,
