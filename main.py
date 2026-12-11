@@ -1,3 +1,5 @@
+from collections.abc import Generator
+
 try:
     from py_utils import Parser, ArgParser, Graph
     from py_checker import MapChecker
@@ -7,8 +9,7 @@ try:
     from py_model import HubType, Drone
     from py_algo import Algo, Simulation
     from py_logger import Logger
-
-    from collections.abc import Generator
+    import py_config
 except KeyboardInterrupt:
     print("Interruption encountered, stopping...")
     raise SystemExit(1) from None
@@ -49,7 +50,9 @@ class Main:
             self._hub_list.start_hub.hub_id,
             self._hub_list.end_hub.hub_id
         )
-        self._path = self.get_top_k_path(2)
+        self._path = self.get_top_k_path(
+            py_config.config.yen_path_count_included
+        )
         self._simulator = Simulation(
             self._drone_list,
             self._hub_list,

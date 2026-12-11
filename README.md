@@ -24,6 +24,7 @@ Run the default map or provide a map file:
 
 ```sh
 make run
+make run MAP=maps/medium/03_priority_puzzle.txt
 uv run python main.py maps/medium/03_priority_puzzle.txt
 ```
 
@@ -72,10 +73,10 @@ metadata.
 
 The map is represented as a weighted adjacency matrix. The pathfinding module
 uses Dijkstra's algorithm to find a shortest route and Yen's algorithm to
-produce up to two candidate routes. The main program assigns drones to those
-routes, while the simulation schedules each drone in sequence, checking
-per-turn hub and connection capacity and adding waits when a capacity check
-fails.
+produce up to two (changable at py_config.py) candidate routes. 
+The main program assigns drones to those routes, while the simulation 
+schedules each drone in sequence, checking per-turn hub and connection 
+capacity and adding waits when a capacity check fails.
 
 This is a heuristic routing and scheduling strategy, not a proof of a globally
 minimum-turn schedule. Its route weights combine a base value with the
