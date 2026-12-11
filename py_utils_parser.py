@@ -1,3 +1,5 @@
+"""Parse map files into the application's model objects."""
+
 from pathlib import Path
 from os import access, R_OK
 import re
@@ -18,6 +20,7 @@ class ParseError(Exception):
         msg: str,
         *args: object
     ) -> None:
+        """Format a parse error with its source file and line number."""
         message = f"failed to parse config file {file} lines {line_nb}: {msg}"
         super().__init__(message, *args)
 
@@ -26,6 +29,7 @@ class Parser():
     """Parse a map file into drones, hubs, and connections."""
 
     def __init__(self, path: Path) -> None:
+        """Check, read, and prepare parsing patterns for a map file."""
         if not Parser._check_file_permission(path):
             raise ValueError(f"invalid path: {path.absolute()}")
         self.file = path
@@ -309,6 +313,7 @@ class Parser():
 
     @staticmethod
     def _read_file(file: Path) -> list[str]:
+        """Read a map file as UTF-8 lines."""
         data: list[str]
         try:
             with open(file, "r", encoding="utf-8") as f:
@@ -323,4 +328,5 @@ class Parser():
 
     @staticmethod
     def _check_file_permission(file: Path) -> bool:
+        """Return whether the path is a readable regular file."""
         return file.exists() and file.is_file() and access(file, R_OK)

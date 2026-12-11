@@ -1,3 +1,5 @@
+"""Define core hub, connection, and drone model types."""
+
 from pydantic import BaseModel, Field
 from typing import Annotated, Optional
 from enum import Enum
@@ -108,6 +110,7 @@ class Drone:
         """Define the interface shared by drone movement actions."""
 
         def __init__(self) -> None:
+            """Initialize the abstract action base."""
             super().__init__()
 
         @property
@@ -127,6 +130,7 @@ class Drone:
             return "action"
 
     def __init__(self) -> None:
+        """Assign a unique ID and initialize an empty action schedule."""
         self._id = Drone.last_id
         Drone.last_id += 1
         self._action_list: list[Drone.Action] = []

@@ -1,3 +1,5 @@
+"""Parse command-line options for map selection and GUI mode."""
+
 import argparse
 
 from pathlib import Path
@@ -8,6 +10,7 @@ class ArgParser:
     """Parse the map path and optional GUI command-line flag."""
 
     def __init__(self) -> None:
+        """Configure and parse the application command-line arguments."""
         self.parser = argparse.ArgumentParser(
             prog="fly-in",
             description="A parallel path-finding simulation."

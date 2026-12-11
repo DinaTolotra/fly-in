@@ -1,3 +1,5 @@
+"""Define movement and waiting actions for drones."""
+
 from py_model_base import Hub, Drone, Connection
 
 
@@ -5,6 +7,7 @@ class Moving(Drone.Action):
     """Represent a drone moving between adjacent hubs."""
 
     def __init__(self, src: Hub, dst: Hub, conn: Connection) -> None:
+        """Store the source, destination, and traversed connection."""
         super().__init__()
         self._src = src
         self._dst = dst
@@ -30,6 +33,7 @@ class Waiting(Drone.Action):
     """Represent a drone waiting at its current hub."""
 
     def __init__(self, at: Hub, restricted: bool = False) -> None:
+        """Store the waiting hub and restricted-transit state."""
         super().__init__()
         self._position = at
         self._restricted = restricted

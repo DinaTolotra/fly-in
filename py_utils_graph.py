@@ -1,3 +1,5 @@
+"""Build a weighted matrix representation of the map graph."""
+
 import numpy as np
 
 from py_model import Drone
@@ -13,6 +15,7 @@ class Graph:
             hub_list: HubList,
             conn_list: ConnectionList
             ) -> None:
+        """Build weighted edges from the supplied hubs and connections."""
         self._drone_list = drone_list
         self._hub_list = hub_list
         self._conn_list = conn_list

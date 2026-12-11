@@ -1,3 +1,5 @@
+"""Provide collections, route objects, and action trackers."""
+
 from py_model_base import Hub, Connection, Drone
 
 
@@ -10,6 +12,7 @@ class HubList:
             start_hub: Hub,
             end_hub: Hub
             ) -> None:
+        """Store hubs and mark start and end hubs as unlimited."""
         self._data = hub_list
         self._start_hub = start_hub
         self._end_hub = end_hub
@@ -49,6 +52,7 @@ class ConnectionList:
             self,
             conn_list: list[Connection]
             ) -> None:
+        """Store connections and index them by endpoint hub IDs."""
         self._data = conn_list
         self._conn_dict = {
             (conn.first.hub_id, conn.second.hub_id)
@@ -88,6 +92,7 @@ class Path:
             cost: int, hub_list: HubList,
             conn_list: ConnectionList
             ) -> None:
+        """Resolve node IDs into hubs and store the route cost."""
         self._hub_list = hub_list
         self._conn_list = conn_list
         self._path_raw = path
@@ -135,6 +140,7 @@ class DroneActionTracker:
     """Track each drone's position in its action sequence."""
 
     def __init__(self, drone_list: list[Drone]) -> None:
+        """Initialize each drone's action index."""
         self._action_index = {
             drone: 0 for drone in drone_list
         }
@@ -166,6 +172,7 @@ class TurnTracker:
     def __init__(
         self, drone_list: list[Drone], initial_hub: Hub | None = None
     ) -> None:
+        """Store the drones and optional starting hub for position lookup."""
         self._turn = 0
         self._drone_list = drone_list
         self._initial_hub = initial_hub

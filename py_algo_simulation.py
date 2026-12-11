@@ -1,3 +1,5 @@
+"""Schedule drone routes against per-turn capacities."""
+
 from py_model import Drone
 from py_model import HubType
 from py_model import SimulationModel, DronePositionTracker
@@ -16,6 +18,7 @@ class Simulation:
             conn_list: ConnectionList,
             path_list: list[Path]
             ) -> None:
+        """Initialize route scheduling and capacity tracking."""
         self._drone_list = drone_list
         self._hub_list = hub_list
         self._conn_list = conn_list

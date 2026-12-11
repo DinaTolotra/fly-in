@@ -1,3 +1,5 @@
+"""Track drone positions and per-turn capacity reservations."""
+
 from py_model import HubList, ConnectionList
 from py_model import Connection
 from py_model_base import Drone, Hub
@@ -11,6 +13,7 @@ class DronePositionTracker:
     def __init__(
         self, drone_list: list[Drone], initial_hub: Hub
     ) -> None:
+        """Initialize every drone at the supplied hub."""
         self._initial_hub = initial_hub
         self._positions = {
             drone: self._initial_hub for drone in drone_list
@@ -41,6 +44,7 @@ class SimulationModel:
             hub_list: HubList,
             conn_list: ConnectionList
             ) -> None:
+        """Initialize per-turn hub and connection capacity arrays."""
         hub_count = len(hub_list)
         self._hub_list = hub_list
         self._conn_list = conn_list

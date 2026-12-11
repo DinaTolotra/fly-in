@@ -1,3 +1,5 @@
+"""Provide playback controls for the graphical simulation."""
+
 from __future__ import annotations
 
 import tkinter as tk
@@ -19,6 +21,7 @@ class TkinterGUI:
         hub_list: HubList,
         conn_list: ConnectionList,
     ) -> None:
+        """Build the window, map canvas, and turn controls."""
         self._drone_list = drone_list
         self._hub_list = hub_list
         self._turn_positions = TurnTracker(
@@ -122,6 +125,7 @@ class TkinterGUI:
         )
 
     def _advance_playback(self) -> None:
+        """Advance playback by one turn and schedule the next update."""
         self._play_job = None
         if self._current_turn >= self._turn_positions.max_turn:
             self._stop_playback()
@@ -136,17 +140,20 @@ class TkinterGUI:
             self._stop_playback()
 
     def _stop_playback(self) -> None:
+        """Cancel scheduled playback and restore the Play label."""
         if self._play_job is not None:
             self._root.after_cancel(self._play_job)
             self._play_job = None
         self._play_button.configure(text="Play")
 
     def _set_turn(self, turn: int) -> None:
+        """Set the current turn and refresh the view when it changes."""
         if turn != self._current_turn:
             self._current_turn = turn
             self._refresh()
 
     def _refresh(self) -> None:
+        """Update control states, turn text, and drone positions."""
         turn_count = self._turn_positions.max_turn
         self._turn_text.set(f"Turn {self._current_turn} / {turn_count}")
         self._previous_button.configure(

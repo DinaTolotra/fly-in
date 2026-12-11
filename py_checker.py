@@ -1,3 +1,5 @@
+"""Validate drone maps before route planning."""
+
 from py_model import Drone, Hub
 from py_model import HubList, ConnectionList
 from py_model import HubType
@@ -8,6 +10,7 @@ class DroneChecker:
     """Validate the number of drones in a map."""
 
     def __init__(self, drone_list: list[Drone]) -> None:
+        """Raise ValueError when the drone count is outside its limits."""
         drone_count = len(drone_list)
         if drone_count <= 0:
             raise ValueError("invalid drone count: at least 1 drone")
@@ -20,6 +23,7 @@ class ConnectionChecker:
     """Reject missing, duplicate, or self-loop connections."""
 
     def __init__(self, conn_list: ConnectionList, hub_list: HubList) -> None:
+        """Validate that connections are unique and have distinct endpoints."""
         conn_count = len(conn_list)
         hub_pair = {
             (h1, h2) if h1.hub_id < h2.hub_id else (h2, h1)
@@ -53,6 +57,7 @@ class HubChecker:
     """Validate hub count and ensure hub coordinates do not overlap."""
 
     def __init__(self, hub_list: HubList) -> None:
+        """Validate hub count and coordinate uniqueness."""
         max_count = py_config.config.hub_count_max_included
         if len(hub_list) > max_count:
             raise ValueError(
@@ -73,6 +78,7 @@ class PathChecker:
     """Ensure a valid route connects the start and end hubs."""
 
     def __init__(self, hub_list: HubList, conn_list: ConnectionList) -> None:
+        """Raise ValueError when no unblocked start-to-end path exists."""
         connected: set[Hub] = set()
         connected.add(hub_list.start_hub)
         while hub_list.end_hub not in connected:
@@ -99,6 +105,7 @@ class MapChecker:
             hub_list: HubList,
             conn_list: ConnectionList
             ) -> None:
+        """Run drone, connection, hub, and reachability checks."""
         _ = DroneChecker(drone_list)
         _ = ConnectionChecker(conn_list, hub_list)
         _ = HubChecker(hub_list)

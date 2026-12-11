@@ -1,3 +1,5 @@
+"""Draw the map and drone positions on a Tkinter canvas."""
+
 from __future__ import annotations
 
 from collections import defaultdict
@@ -42,6 +44,7 @@ class SimulationMapCanvas(tk.Canvas):
         hub_list: HubList,
         conn_list: ConnectionList,
     ) -> None:
+        """Initialize the canvas with map data and initial positions."""
         super().__init__(
             master,
             background="#f4f6f8",
@@ -59,9 +62,11 @@ class SimulationMapCanvas(tk.Canvas):
         self._draw_map()
 
     def _on_resize(self, _event: tk.Event) -> None:
+        """Redraw the map after the canvas changes size."""
         self._draw_map()
 
     def _draw_map(self) -> None:
+        """Redraw connections, hubs, and current drone positions."""
         self.delete("all")
         width = self.winfo_width()
         height = self.winfo_height()
@@ -90,6 +95,7 @@ class SimulationMapCanvas(tk.Canvas):
     def _scaled_hub_positions(
         self, width: int, height: int
     ) -> dict[Hub, tuple[float, float]]:
+        """Scale map coordinates to fit inside the canvas dimensions."""
         hubs = self._hub_list.data
         min_x = min(hub.position[0] for hub in hubs)
         max_x = max(hub.position[0] for hub in hubs)
@@ -112,6 +118,7 @@ class SimulationMapCanvas(tk.Canvas):
         }
 
     def _hub_color(self, hub: Hub) -> str:
+        """Return a valid configured color or the role's default color."""
         if hub.color is not None:
             try:
                 self.winfo_rgb(hub.color)
@@ -121,11 +128,13 @@ class SimulationMapCanvas(tk.Canvas):
         return self._DEFAULT_HUB_COLORS[hub.hub_role]
 
     def _text_color(self, color: str) -> str:
+        """Choose readable text color based on the background brightness."""
         red, green, blue = self.winfo_rgb(color)
         brightness = (red + green + blue) / (3 * 65535)
         return "#17202a" if brightness > 0.58 else "#ffffff"
 
     def _draw_hub(self, hub: Hub, center: tuple[float, float]) -> None:
+        """Draw a hub and visual markers for its type and capacity."""
         x, y = center
         radius = 25
         fill = self._hub_color(hub)
@@ -169,6 +178,7 @@ class SimulationMapCanvas(tk.Canvas):
     def _draw_drones(
         self, points: dict[Hub, tuple[float, float]]
     ) -> None:
+        """Draw each drone around its current hub position."""
         drones_by_hub: dict[Hub, list[Drone]] = defaultdict(list)
         for drone in self._drone_list:
             if drone in self._positions:

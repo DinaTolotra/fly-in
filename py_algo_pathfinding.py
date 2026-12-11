@@ -1,3 +1,5 @@
+"""Implement weighted shortest-path and alternative-route searches."""
+
 import numpy as np
 
 
@@ -9,6 +11,7 @@ class Algo:
             matrix: np.ndarray,
             src: int, dst: int
             ) -> None:
+        """Store the graph matrix and source and destination node IDs."""
         self._matrix = matrix
         self._src = src
         self._dst = dst
@@ -81,6 +84,7 @@ class Algo:
             parent: np.ndarray,
             src: int, dst: int
             ) -> list[int]:
+        """Reconstruct a route from Dijkstra's parent array."""
         path: list[int] = []
 
         node = dst
@@ -100,6 +104,7 @@ class Algo:
             source: int,
             mask: np.ndarray | None = None
             ) -> tuple[np.ndarray, np.ndarray]:
+        """Compute distances and parents, optionally masking edges."""
         n = len(matrix)
         if mask is not None and len(mask) == n:
             matrix = matrix + mask

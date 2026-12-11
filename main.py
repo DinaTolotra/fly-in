@@ -1,3 +1,5 @@
+"""Application entry point for the Fly-In drone routing simulation."""
+
 from collections.abc import Generator
 
 try:
@@ -19,6 +21,7 @@ class Main:
     """Build and run the command-line or graphical simulation."""
 
     def __init__(self) -> None:
+        """Load, validate, and initialize the requested map simulation."""
         self.logger = Logger()
         arg_parser = ArgParser()
         self.map_path = arg_parser.path
@@ -87,6 +90,7 @@ class Main:
             )
 
     def _print_action(self, drone: Drone, action: Drone.Action) -> None:
+        """Print a drone action using the required output notation."""
         if isinstance(action, Moving):
             if action.target.hub_type == HubType.RESTRICTED:
                 print(f"D{drone.id + 1}-{action.connection}", end=" ")
