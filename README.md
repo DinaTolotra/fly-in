@@ -110,6 +110,18 @@ T3 D1-goal D2-waypoint2
 T4 D2-goal
 ```
 
+## Configuration
+
+Global parameter are configurable at file `py_config.py`:
+
+```python
+map_path_str: str = "maps/easy/01_linear_path.txt"
+drone_count_max_included: float = float("inf")
+hub_count_max_included: float = float("inf")
+yen_path_count_included: int = 2
+gui_mode: bool = False
+```
+
 ## Resources
 
 - Assignment specification: `en.subject.pdf`.
