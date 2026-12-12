@@ -26,7 +26,11 @@ class Main:
         arg_parser = ArgParser()
         self.map_path = arg_parser.path
         self.gui_mode = arg_parser.gui_mode
-        parser = Parser(self.map_path)
+        try:
+            parser = Parser(self.map_path)
+        except Exception as err:
+            self.logger.print_error(str(err))
+            raise Exception(err)
         try:
             (
                 self._drone_list,
